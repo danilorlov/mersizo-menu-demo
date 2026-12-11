@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pokko Store — coming soon</title><meta name="description" content="Pokko Store — casual games in Telegram. Coming soon.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath d='M24 52 L30 16 L54 36 H74 L98 16 L104 52 V90 Q104 110 84 110 H44 Q24 110 24 90 Z' fill='%23D4FF3A' stroke='%23D4FF3A' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20100%20112%22%3E%3Cpath%20d%3D%22M24%2052%20L30%2016%20L54%2036%20H74%20L98%2016%20L104%2052%20V90%20Q104%20110%2084%20110%20H44%20Q24%20110%2024%2090%20Z%22%20fill%3D%22%23D4FF3A%22%20stroke%3D%22%23D4FF3A%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2026%20L36%2044%20L48%2036Z%20M94%2026%20L92%2044%20L80%2036Z%22%20fill%3D%22%23FF3DA5%22/%3E%3Cpath%20d%3D%22M34%2063%20A12%2012%200%200%200%2058%2063%20Z%22%20fill%3D%22%23111%22/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2262%22%20r%3D%2212%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M50%2084%20Q57%2093%2064%2084%20Q71%2093%2078%2084%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#F8F7F3;--ink:#111;--lime:#D4FF3A;--pink:#FF3DA5}
 *{box-sizing:border-box}
@@ -34,18 +34,21 @@ background:linear-gradient(180deg,#F0FF9A 0%,#D4FF3A 45%,#B9E61F 100%);box-shado
 transform:rotate(-4deg);animation:badge .7s cubic-bezier(.3,1.8,.5,1) 1.15s both}
 @keyframes badge{0%{transform:rotate(-30deg) scale(0);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:1}}
 @media (max-width:560px){.wordbox{align-items:center}.store{margin-right:0}}
-.catwrap::before,.catwrap::after{content:"";position:absolute;left:50%;top:52%;width:118%;aspect-ratio:1;border-radius:50%;border:3px solid #FF3DA5;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;animation:ring 1.8s ease-out 2.2s infinite}
-.catwrap::after{animation-delay:3.1s}
-.catwrap.tapped::before,.catwrap.tapped::after{display:none}
-@keyframes ring{0%{transform:translate(-50%,-50%) scale(.6);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
-.hint{position:absolute;left:58%;top:-26%;white-space:nowrap;background:#111;color:#fff;font:700 clamp(13px,1.25vw,16px)/1 Inter,-apple-system,sans-serif;padding:.62em .9em;border-radius:14px 14px 14px 4px;
-transform-origin:0 100%;animation:hintin .5s cubic-bezier(.3,1.8,.5,1) 2s both,wiggle 2.6s ease-in-out 3s infinite;pointer-events:none;z-index:2}
-.hint::after{content:"";position:absolute;left:10px;bottom:-7px;border:8px solid transparent;border-top-color:#111;border-bottom:0;border-left-width:0}
-.catwrap.tapped .hint{animation:hintin .35s cubic-bezier(.3,1.8,.5,1) both}
-@keyframes hintin{0%{transform:scale(0) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
-@keyframes wiggle{0%,80%,100%{transform:rotate(-3deg)}85%{transform:rotate(6deg) scale(1.06)}90%{transform:rotate(-8deg)}95%{transform:rotate(4deg)}}
-.nudge .cat{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
-@media (max-width:560px){.hint{left:62%;top:-30%}}
+.tap{position:absolute;left:76%;top:86%;width:0;height:0;pointer-events:none;z-index:3;opacity:0}
+.tap .dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.6);border:1.5px solid rgba(17,17,17,.35);box-shadow:0 4px 14px rgba(0,0,0,.15);backdrop-filter:blur(3px)}
+.tap .rip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(17,17,17,.45);opacity:0}
+.tap .lbl{position:absolute;left:32px;top:14px;font:600 11px/1 Inter,-apple-system,sans-serif;letter-spacing:.3em;color:#111;opacity:.7}
+.demo .tap{animation:tapwrap 1.9s ease both}
+.demo .tap .dot{animation:tapdot 1.9s cubic-bezier(.4,0,.2,1) both}
+.demo .tap .rip{animation:taprip 1.9s ease-out both}
+.demo .cat{animation:squish 1.9s ease both}
+@keyframes tapwrap{0%{opacity:0;transform:translate(46px,40px)}22%{opacity:1}48%{transform:none}85%{opacity:1}100%{opacity:0;transform:none}}
+@keyframes tapdot{0%,48%{transform:scale(1)}56%{transform:scale(.72)}68%,100%{transform:scale(1)}}
+@keyframes taprip{0%,54%{opacity:0;transform:scale(.7)}58%{opacity:.9}100%{opacity:0;transform:scale(2.6)}}
+@keyframes squish{0%,53%{transform:none}60%{transform:scale(1.07,.92)}72%{transform:scale(.97,1.04)}84%,100%{transform:none}}
+.tapped .tap{display:none}
+.boom{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;z-index:4;animation:boom .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes boom{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -81,7 +84,7 @@ transform-origin:0 100%;animation:hintin .5s cubic-bezier(.3,1.8,.5,1) 2s both,w
    </g>
   </svg>
   <div class="shadow"></div>
-  <div class="hint" id="hint">tap me! 👆</div>
+  <div class="tap" aria-hidden="true"><span class="rip"></span><span class="dot"></span><span class="lbl">TAP</span></div>
  </div>
  <div class="wordbox"><svg class="word" viewBox="-15 -41 306 120" role="img" aria-label="pokko store">
   <g fill="none" stroke="#111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" filter="url(#gloss)"><g class="L" style="--i:0"><g transform="translate(0 0)"><path d="M0 2V64"/><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:1"><g transform="translate(63 0)"><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:2"><g transform="translate(126 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:3"><g transform="translate(181 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:4"><g transform="translate(236 0)"><circle cx="20" cy="20" r="20"/><path d="M3 4 L1 -22 L18 -6 M37 4 L39 -22 L22 -6"/></g></g></g>
@@ -96,13 +99,13 @@ addEventListener('pointermove',e=>look(e.clientX,e.clientY));
 addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=cat.getBoundingClientRect();look(r.left+r.width/2+e.gamma*6,r.top+r.height/2+(e.beta-40)*6)});
 function blink(){cat.classList.add('blink');setTimeout(()=>cat.classList.remove('blink'),200);setTimeout(blink,2200+Math.random()*3200)}
 setTimeout(blink,2000);
-wrap.addEventListener('click',()=>{wrap.classList.remove('boing');void wrap.offsetWidth;wrap.classList.add('boing');cat.classList.add('win');
+if(!matchMedia('(pointer:coarse)').matches)wrap.querySelector('.lbl').textContent='CLICK';
+function demo(){if(wrap.classList.contains('tapped'))return;wrap.classList.add('demo');setTimeout(()=>wrap.classList.remove('demo'),1950);setTimeout(demo,4200)}
+setTimeout(demo,2100);
+const cols=['#D4FF3A','#FF3DA5','#111','#D4FF3A','#FF3DA5'];
+wrap.addEventListener('click',()=>{wrap.classList.add('tapped');wrap.classList.remove('demo','boing');void wrap.offsetWidth;wrap.classList.add('boing');cat.classList.add('win');
+ for(let i=0;i<12;i++){const d=document.createElement('i');d.className='boom';const a=i/12*Math.PI*2+Math.random()*.4,r=70+Math.random()*50;
+  d.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;background:${cols[i%5]};width:${9+Math.random()*9}px;height:${9+Math.random()*9}px`;wrap.appendChild(d);setTimeout(()=>d.remove(),750)}
  clearTimeout(wrap._t);wrap._t=setTimeout(()=>cat.classList.remove('win'),1300);if(navigator.vibrate)navigator.vibrate(15)});
-const hint=document.getElementById('hint');
-if(!matchMedia('(pointer:coarse)').matches)hint.textContent='click me! 👆';
-const lines=['meow 😼','soon, human.','stop poking me 😾','ok, one more','games are coming 🎮','pokko pokko!','you again? 😏'];let li=0;
-function nudge(){if(wrap.classList.contains('tapped'))return;wrap.classList.add('nudge');setTimeout(()=>wrap.classList.remove('nudge'),700);setTimeout(nudge,4000)}
-setTimeout(nudge,3500);
-wrap.addEventListener('click',()=>{wrap.classList.add('tapped');hint.textContent=lines[li++%lines.length];hint.style.animation='none';void hint.offsetWidth;hint.style.animation=''});
 wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wrap.click()}});
 </script></body></html>
