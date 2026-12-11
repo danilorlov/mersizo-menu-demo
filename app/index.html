@@ -1,55 +1,67 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Pokko</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20100%20112%22%3E%3Cpath%20d%3D%22M24%2052%20L30%2016%20L54%2036%20H74%20L98%2016%20L104%2052%20V90%20Q104%20110%2084%20110%20H44%20Q24%20110%2024%2090%20Z%22%20fill%3D%22%23D4FF3A%22%20stroke%3D%22%23D4FF3A%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2026%20L36%2044%20L48%2036Z%20M94%2026%20L92%2044%20L80%2036Z%22%20fill%3D%22%23FF3DA5%22/%3E%3Cpath%20d%3D%22M34%2063%20A12%2012%200%200%200%2058%2063%20Z%22%20fill%3D%22%23111%22/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2262%22%20r%3D%2212%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M50%2084%20Q57%2093%2064%2084%20Q71%2093%2078%2084%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!DOCTYPE html>
+<html lang="en"><head><script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokko Store — coming soon</title><meta name="description" content="Pokko Store — casual games in Telegram. Coming soon.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20100%20112%22%3E%3Cpath%20d%3D%22M24%2052%20L30%2016%20L54%2036%20H74%20L98%2016%20L104%2052%20V90%20Q104%20110%2084%20110%20H44%20Q24%20110%2024%2090%20Z%22%20fill%3D%22%23D4FF3A%22%20stroke%3D%22%23D4FF3A%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2026%20L36%2044%20L48%2036Z%20M94%2026%20L92%2044%20L80%2036Z%22%20fill%3D%22%23FF3DA5%22/%3E%3Cpath%20d%3D%22M34%2063%20A12%2012%200%200%200%2058%2063%20Z%22%20fill%3D%22%23111%22/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2262%22%20r%3D%2212%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M50%2084%20Q57%2093%2064%2084%20Q71%2093%2078%2084%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
-:root{--bg:#F8F7F3;--ink:#111;--lime:#D4FF3A;--pink:#FF3DA5;--muted:#77756f;--card:#fff}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;transition:background .8s,color .8s}
-body.night{--bg:#16142a;--ink:#f3f1ff;--muted:#9a96bd;--card:#24213f}
-.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.chip{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;box-shadow:0 1px 0 rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05)}
-.xp{width:64px;height:6px;border-radius:9px;background:rgba(127,127,127,.2);overflow:hidden} .xp i{display:block;height:100%;background:var(--pink);border-radius:9px;transition:width .5s}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.stat{background:var(--card);border-radius:16px;padding:10px 11px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
-.stat b{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600}
-.bar{height:8px;border-radius:9px;background:rgba(127,127,127,.18);margin-top:8px;overflow:hidden} .bar i{display:block;height:100%;border-radius:9px;transition:width .6s,background .3s}
-.bar i.low{background:#ff5a5a!important;animation:blinkbar 1s infinite} @keyframes blinkbar{50%{opacity:.45}}
-.stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
-.catwrap{width:min(58vw,250px);position:relative;cursor:pointer;animation:drop .9s cubic-bezier(.3,1.4,.5,1) both}
-.cat{display:block;width:100%;overflow:visible;transform-origin:50% 90%;animation:float 3.4s ease-in-out infinite alternate}
-.night .cat{animation:breathe 3.2s ease-in-out infinite;filter:brightness(.82) saturate(.9)}
-.shadow{position:absolute;left:18%;right:18%;bottom:-6%;height:9%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.22),transparent 70%)}
-.face{display:none} .face.on{display:inline} .eyes{transform-box:fill-box;transform-origin:50% 50%} .blink .eyes{animation:blink .18s}
-.chomp{transform-box:fill-box;transform-origin:50% 50%;animation:chomp .22s ease-in-out infinite alternate}
-.boing .cat{animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
-.say{margin-top:34px;min-height:20px;font-size:13px;letter-spacing:.26em;text-transform:uppercase;text-align:center;padding:0 10px;transition:opacity .3s}
-.say.out{opacity:0}
-.fx{position:absolute;pointer-events:none;font-size:22px;z-index:5}
-.heart{animation:heart 1s ease-out forwards} @keyframes heart{to{transform:translate(var(--x),-90px) scale(1.4);opacity:0}}
-.zzz{position:absolute;right:4%;top:-4%;font-weight:800;color:var(--muted);pointer-events:none} .zzz span{position:absolute;animation:z 3s linear infinite;opacity:0}
-.zzz span:nth-child(2){animation-delay:1s} .zzz span:nth-child(3){animation-delay:2s}
-@keyframes z{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate(26px,-60px) scale(1.3);opacity:0}}
-.yarn{position:absolute;width:54px;height:54px;z-index:6;cursor:pointer;transition:left .45s cubic-bezier(.3,1.4,.5,1),top .45s cubic-bezier(.3,1.4,.5,1)}
-.yarn svg{width:100%;height:100%;animation:spin 1.2s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.btn{border:0;border-radius:20px;padding:14px 6px 12px;font:700 14px Inter,-apple-system,sans-serif;color:#111;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
-background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3),0 6px 16px rgba(150,190,0,.25);transition:transform .12s,opacity .3s}
-.btn span{font-size:24px;line-height:1} .btn:active{transform:scale(.94)} .btn:disabled{opacity:.35}
-.btn.pink{background:linear-gradient(180deg,#FF8CCB,#FF3DA5 50%,#E5208A);color:#fff;box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -3px 5px rgba(120,0,60,.3),0 6px 16px rgba(255,61,165,.25)}
-.btn.dark{background:linear-gradient(180deg,#3b3760,#24213f);color:#fff;box-shadow:inset 0 2px 1px rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.25)}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;letter-spacing:.24em;color:var(--muted)}
-.foot button{border:0;background:none;color:var(--ink);font:700 11px Inter,sans-serif;letter-spacing:.2em;cursor:pointer;padding:6px 0}
-.toast{position:fixed;left:50%;top:18%;transform:translate(-50%,-10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;transition:.35s;pointer-events:none;z-index:9;white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes drop{0%{transform:translateY(-60vh);opacity:0}60%{transform:translateY(0) scale(1.1,.88);opacity:1}80%{transform:scale(.96,1.05)}100%{transform:none}}
-@keyframes float{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
-@keyframes breathe{from{transform:scale(1,1)}to{transform:scale(1.02,.98)}}
-@keyframes boing{30%{transform:scale(1.14,.86)}60%{transform:scale(.93,1.08) translateY(-12px)}100%{transform:none}}
-@keyframes blink{50%{transform:scaleY(.1)}} @keyframes chomp{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-@media (max-height:640px){.catwrap{width:min(46vw,200px)}.say{margin-top:22px}}
-</style></head><body><svg width="0" height="0" style="position:absolute"><defs>
+:root{--bg:#F8F7F3;--ink:#111;--lime:#D4FF3A;--pink:#FF3DA5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.mark{display:flex;align-items:center;gap:clamp(6px,1.5vw,18px)}
+.catwrap{width:clamp(110px,17vw,190px);position:relative;animation:drop .95s cubic-bezier(.3,1.4,.5,1) both;cursor:pointer}
+.cat{display:block;width:100%;overflow:visible;animation:float 3.6s ease-in-out 1.2s infinite alternate;transform-origin:50% 90%}
+.shadow{position:absolute;left:18%;right:18%;bottom:-6%;height:9%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.22),transparent 70%);animation:shad 3.6s ease-in-out 1.2s infinite alternate}
+.catwrap.boing .cat{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
+.word{width:clamp(190px,31vw,350px);overflow:visible}
+.L{transform-box:fill-box;transform-origin:50% 100%;animation:pop .7s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.55s + var(--i)*.09s)}
+.eye{transition:transform .25s ease-out} .lid{transform-box:fill-box;transform-origin:50% 50%}
+.blink .eyes{animation:blink .18s ease-in-out} .eyes{transform-box:fill-box;transform-origin:50% 50%}
+.face-win{opacity:0} .win .face-win{opacity:1} .win .face-main{opacity:0}
+.soon{margin-top:clamp(30px,6vh,60px);font-size:clamp(13px,1.3vw,17px);letter-spacing:.34em;color:#1b1b1b;padding-left:.34em;animation:fade 1.2s ease 1.3s both}
+.soon i{font-style:normal;animation:dot 1.4s infinite both} .soon i:nth-child(2){animation-delay:.2s} .soon i:nth-child(3){animation-delay:.4s}
+@keyframes drop{0%{transform:translateY(-70vh) scale(.85);opacity:0}55%{transform:translateY(0) scale(1.12,.86);opacity:1}75%{transform:scale(.95,1.06)}100%{transform:none}}
+@keyframes float{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-8px) rotate(3deg)}}
+@keyframes shad{from{transform:scaleX(1);opacity:1}to{transform:scaleX(.82);opacity:.6}}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.15,.85) translateY(4px)}60%{transform:scale(.92,1.1) translateY(-14px) rotate(-6deg)}100%{transform:none}}
+@keyframes pop{0%{transform:translateY(40px) scale(.2);opacity:0}100%{transform:none;opacity:1}}
+@keyframes blink{50%{transform:scaleY(.1)}}
+@keyframes fade{from{opacity:0;letter-spacing:.7em}to{opacity:1}}
+@keyframes dot{0%,80%,100%{opacity:.15}40%{opacity:1}}
+@media (max-width:560px){.mark{flex-direction:column;gap:22px}.word{width:62vw}.catwrap{width:36vw}}
+.wordbox{position:relative;display:flex;flex-direction:column;align-items:flex-end}
+.store{margin-top:-4px;margin-right:4%;padding:.32em .9em .3em;border-radius:999px;font:800 clamp(14px,1.6vw,20px)/1 Inter,-apple-system,sans-serif;letter-spacing:.32em;padding-right:.58em;color:#111;
+background:linear-gradient(180deg,#F0FF9A 0%,#D4FF3A 45%,#B9E61F 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 4px rgba(90,120,0,.35),0 6px 14px rgba(150,190,0,.28);
+transform:rotate(-4deg);animation:badge .7s cubic-bezier(.3,1.8,.5,1) 1.15s both}
+@keyframes badge{0%{transform:rotate(-30deg) scale(0);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:1}}
+@media (max-width:560px){.wordbox{align-items:center}.store{margin-right:0}}
+.tap{position:absolute;left:76%;top:86%;width:0;height:0;pointer-events:none;z-index:3;opacity:0}
+.tap .dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.6);border:1.5px solid rgba(17,17,17,.35);box-shadow:0 4px 14px rgba(0,0,0,.15);backdrop-filter:blur(3px)}
+.tap .rip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(17,17,17,.45);opacity:0}
+.tap .lbl{position:absolute;left:32px;top:14px;font:600 11px/1 Inter,-apple-system,sans-serif;letter-spacing:.3em;color:#111;opacity:.7}
+.demo .tap{animation:tapwrap 1.9s ease both}
+.demo .tap .dot{animation:tapdot 1.9s cubic-bezier(.4,0,.2,1) both}
+.demo .tap .rip{animation:taprip 1.9s ease-out both}
+.demo .cat{animation:squish 1.9s ease both}
+@keyframes tapwrap{0%{opacity:0;transform:translate(46px,40px)}22%{opacity:1}48%{transform:none}85%{opacity:1}100%{opacity:0;transform:none}}
+@keyframes tapdot{0%,48%{transform:scale(1)}56%{transform:scale(.72)}68%,100%{transform:scale(1)}}
+@keyframes taprip{0%,54%{opacity:0;transform:scale(.7)}58%{opacity:.9}100%{opacity:0;transform:scale(2.6)}}
+@keyframes squish{0%,53%{transform:none}60%{transform:scale(1.07,.92)}72%{transform:scale(.97,1.04)}84%,100%{transform:none}}
+.tapped .tap{display:none}
+.boom{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;z-index:4;animation:boom .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes boom{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+.sheet-bg{position:fixed;inset:0;background:rgba(17,17,17,.28);opacity:0;pointer-events:none;transition:opacity .35s;z-index:20}
+.sheet{position:fixed;left:50%;bottom:0;width:min(100%,460px);transform:translate(-50%,110%);background:#fff;border-radius:28px 28px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));z-index:21;
+transition:transform .5s cubic-bezier(.3,1.25,.5,1);box-shadow:0 -10px 40px rgba(0,0,0,.12);text-align:center;font-family:Inter,-apple-system,sans-serif}
+.open .sheet{transform:translate(-50%,0)} .open .sheet-bg{opacity:1;pointer-events:auto}
+.sheet img{width:74px;margin-top:-62px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.sheet h2{margin:10px 0 8px;font-size:22px;letter-spacing:-.3px} .sheet p{margin:0 0 20px;color:#5f5d57;font-size:15px;line-height:1.45}
+.sheet .yes{width:100%;border:0;border-radius:18px;padding:16px;font:800 16px Inter,-apple-system,sans-serif;color:#111;cursor:pointer;
+background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3),0 8px 18px rgba(150,190,0,.28)}
+.sheet .yes:active{transform:scale(.97)} .sheet .no{margin-top:10px;width:100%;border:0;background:none;padding:12px;font:600 14px Inter,sans-serif;color:#8a877f;cursor:pointer}
+body.leave .mark,body.leave .soon,body.leave .sheet{transition:opacity .35s,transform .35s;opacity:0;transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
 <filter id="gloss" x="-25%" y="-25%" width="150%" height="170%" color-interpolation-filters="sRGB">
  <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>
  <feSpecularLighting in="b" surfaceScale="4" specularConstant="1.25" specularExponent="26" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
@@ -61,116 +73,66 @@ background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 
  <feFlood flood-color="#000" flood-opacity=".25"/><feComposite in2="rim" operator="in" result="rimc"/>
  <feMerge><feMergeNode in="lit"/><feMergeNode in="rimc"/></feMerge>
 </filter></defs></svg>
-<div class="app">
- <div class="top">
-  <div class="chip">Lv <span id="lvl">1</span><div class="xp"><i id="xpbar"></i></div></div>
-  <div class="chip">🔥 <span id="streak">1</span></div>
+<div class="mark">
+ <div class="catwrap" id="catwrap" role="button" tabindex="0" aria-label="Tap the Pokko cat">
+  <svg class="cat" id="cat" viewBox="14 6 100 112">
+   <path d="M24 52 L30 16 L54 36 H74 L98 16 L104 52 V90 Q104 110 84 110 H44 Q24 110 24 90 Z" fill="#D4FF3A" stroke="#D4FF3A" stroke-width="8" stroke-linejoin="round" filter="url(#gloss)"/>
+   <path d="M34 26 L36 44 L48 36Z M94 26 L92 44 L80 36Z" fill="#FF3DA5" stroke="#FF3DA5" stroke-width="3" stroke-linejoin="round"/>
+   <ellipse cx="38" cy="80" rx="7" ry="4.5" fill="#FF3DA5" opacity=".85"/><ellipse cx="90" cy="80" rx="7" ry="4.5" fill="#FF3DA5" opacity=".85"/>
+   <g class="face-main">
+    <g class="eyes" id="eyes">
+     <g class="eye" id="eL"><path d="M36 63 A10 10 0 0 0 56 63 Z" fill="#111"/><circle cx="50" cy="67" r="2.6" fill="#fff"/></g>
+     <g class="eye" id="eR"><circle cx="80" cy="62" r="10" fill="#111"/><circle cx="83.5" cy="58.5" r="3.2" fill="#fff"/></g>
+    </g>
+    <path d="M35 62 H57" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+    <path d="M52 82 Q58 90 64 82 Q70 90 76 82" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 86 L72 86 L70 92 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+   </g>
+   <g class="face-win">
+    <path d="M37 66 L46 57 L55 66 M73 66 L82 57 L91 66" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 78 H78 Q76 96 64 96 Q52 96 50 78 Z" fill="#111"/><path d="M57 90 Q64 84 71 90 Q68 96 64 96 Q60 96 57 90Z" fill="#FF3DA5"/>
+   </g>
+  </svg>
+  <div class="shadow"></div>
+  <div class="tap" aria-hidden="true"><span class="rip"></span><span class="dot"></span><span class="lbl">TAP</span></div>
  </div>
- <div class="stats">
-  <div class="stat"><b><span>FOOD</span>🐟</b><div class="bar"><i id="b-food" style="background:var(--lime)"></i></div></div>
-  <div class="stat"><b><span>FUN</span>🧶</b><div class="bar"><i id="b-fun" style="background:var(--pink)"></i></div></div>
-  <div class="stat"><b><span>ENERGY</span>⚡</b><div class="bar"><i id="b-energy" style="background:#8b7bff"></i></div></div>
- </div>
- <div class="stage" id="stage">
-  <div class="catwrap" id="catwrap" role="button" aria-label="Pet Pokko"><svg class="cat" id="cat" viewBox="14 6 100 112">
-<path d="M24 52 L30 16 L54 36 H74 L98 16 L104 52 V90 Q104 110 84 110 H44 Q24 110 24 90 Z" fill="#D4FF3A" stroke="#D4FF3A" stroke-width="8" stroke-linejoin="round" filter="url(#gloss)"/>
-<path d="M34 26 L36 44 L48 36Z M94 26 L92 44 L80 36Z" fill="#FF3DA5" stroke="#FF3DA5" stroke-width="3" stroke-linejoin="round"/>
-<ellipse cx="38" cy="80" rx="7" ry="4.5" fill="#FF3DA5" opacity=".85"/><ellipse cx="90" cy="80" rx="7" ry="4.5" fill="#FF3DA5" opacity=".85"/><g class="face" data-f="smug"><g class="eyes"><path d="M36 63 A10 10 0 0 0 56 63 Z" fill="#111"/><circle cx="50" cy="67" r="2.6" fill="#fff"/><circle cx="80" cy="62" r="10" fill="#111"/><circle cx="83.5" cy="58.5" r="3.2" fill="#fff"/></g><path d="M35 62 H57" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 82 Q58 90 64 82 Q70 90 76 82" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 86 L72 86 L70 92 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g><g class="face" data-f="happy"><path d="M37 66 L46 57 L55 66 M73 66 L82 57 L91 66" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 78 H78 Q76 96 64 96 Q52 96 50 78 Z" fill="#111"/><path d="M57 90 Q64 84 71 90 Q68 96 64 96 Q60 96 57 90Z" fill="#FF3DA5"/></g><g class="face" data-f="sad"><g class="eyes"><circle cx="46" cy="66" r="9" fill="#111"/><circle cx="49" cy="63" r="3" fill="#fff"/><circle cx="82" cy="66" r="9" fill="#111"/><circle cx="85" cy="63" r="3" fill="#fff"/></g><path d="M36 54 L54 50 M92 54 L74 50" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 90 Q64 82 74 90" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="face" data-f="sleepy"><path d="M36 64 A10 10 0 0 0 56 64 Z M72 64 A10 10 0 0 0 92 64 Z" fill="#111"/><path d="M35 63.5 H57 M71 63.5 H93" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 88 H70" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="face" data-f="sleep"><path d="M37 62 Q46 70 55 62 M73 62 Q82 70 91 62" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="64" cy="88" rx="4" ry="3" fill="#111"/></g><g class="face" data-f="eat"><path d="M37 66 L46 57 L55 66 M73 66 L82 57 L91 66" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse class="chomp" cx="64" cy="86" rx="9" ry="9" fill="#111"/></g></svg><div class="shadow"></div><div class="zzz" id="zzz" hidden><span>z</span><span>z</span><span>Z</span></div></div>
-  <div class="say" id="say"></div>
- </div>
- <div class="actions">
-  <button class="btn" id="feed"><span>🐟</span>Feed</button>
-  <button class="btn pink" id="play"><span>🧶</span>Play</button>
-  <button class="btn dark" id="sleep"><span>🌙</span>Sleep</button>
- </div>
- <div class="foot"><span>GAMES COMING SOON</span><button id="share">SHARE POKKO ↗</button></div>
+ <div class="wordbox"><svg class="word" viewBox="-15 -41 306 120" role="img" aria-label="pokko store">
+  <g fill="none" stroke="#111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" filter="url(#gloss)"><g class="L" style="--i:0"><g transform="translate(0 0)"><path d="M0 2V64"/><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:1"><g transform="translate(63 0)"><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:2"><g transform="translate(126 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:3"><g transform="translate(181 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:4"><g transform="translate(236 0)"><circle cx="20" cy="20" r="20"/><path d="M3 4 L1 -22 L18 -6 M37 4 L39 -22 L22 -6"/></g></g></g>
+ </svg><div class="store">STORE</div></div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="soon">COMING SOON<i>.</i><i>.</i><i>.</i></div>
+<div class="sheet-bg" id="sbg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Adopt Pokko">
+ <img src="../favicon.svg" alt="">
+ <h2>Psst… wanna adopt me?</h2>
+ <p>I'm busy building games for you.<br>Look after me meanwhile — feed me, play with me, don't forget me 😼</p>
+ <button class="yes" id="yes">Yes, I'll take care of you 💚</button>
+ <button class="no" id="no">Maybe later</button>
+</div>
 <script>
-const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined?Telegram.WebApp:null;
-const $=id=>document.getElementById(id), wrap=$('catwrap'), cat=$('cat');
-const clamp=v=>Math.max(0,Math.min(100,v));
-const today=()=>new Date().toISOString().slice(0,10);
-let S={food:80,fun:80,energy:90,sleeping:false,xp:0,streak:1,day:today(),last:Date.now()};
-function haptic(t){try{tg&&tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}}
-function save(){S.last=Date.now();const j=JSON.stringify(S);try{localStorage.setItem('pokko',j)}catch(e){}try{tg&&tg.CloudStorage&&tg.CloudStorage.setItem('pokko',j,()=>{})}catch(e){}}
-function load(cb){let local=null;try{local=JSON.parse(localStorage.getItem('pokko'))}catch(e){}
- let done=false;const fin=v=>{if(done)return;done=true;if(v)S=Object.assign(S,v);cb()};
- try{if(tg&&tg.CloudStorage&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.9')){tg.CloudStorage.getItem('pokko',(e,v)=>{let c=null;try{c=v?JSON.parse(v):null}catch(x){}fin((c&&(!local||c.last>=local.last))?c:local)});setTimeout(()=>fin(local),1500);return}}catch(e){}
- fin(local)}
-function decay(min){
- if(S.sleeping){S.energy=clamp(S.energy+min*1.2);S.food=clamp(S.food-min/12);S.fun=clamp(S.fun-min/20)}
- else{S.food=clamp(S.food-min/6);S.fun=clamp(S.fun-min/5);S.energy=clamp(S.energy-min/8)}
-}
-const lvl=()=>Math.floor(Math.sqrt(S.xp/20))+1;
-function addXp(n){const before=lvl();S.xp+=n;if(lvl()>before){toast('Level up! Lv '+lvl()+' 🎉');haptic('heavy');boing()}}
-let faceNow='',sayTimer=0,lock=0;
-function face(f){if(f===faceNow)return;faceNow=f;cat.querySelectorAll('.face').forEach(g=>g.classList.toggle('on',g.dataset.f===f))}
-function say(t,hold){const el=$('say');el.classList.add('out');setTimeout(()=>{el.textContent=t;el.classList.remove('out')},250);if(hold)sayTimer=Date.now()+hold}
-const idle=["sup.","games are coming. i'm warming up.","you're my favorite human. don't tell anyone.","rate my fang 10/10","i could beat your high score. any score.","pet me. it's in the contract.","i was coding a game. jk, i was napping."];
-function mood(){
- if(S.sleeping)return['sleep','zzz…'];
- if(S.food<25)return['sad','feed me, human 🐟'];
- if(S.energy<20)return['sleepy','so… sleepy…'];
- if(S.fun<25)return['sad',"i'm bored. play with me 🧶"];
- if(S.food>70&&S.fun>70&&S.energy>50)return['happy',null];
- return['smug',null];
-}
-let lastIdle=0;
-function render(){
- for(const k of ['food','fun','energy']){const b=$('b-'+k);b.style.width=S[k]+'%';b.classList.toggle('low',S[k]<20)}
- $('lvl').textContent=lvl();const l=lvl(),a=20*(l-1)**2,b=20*l**2;$('xpbar').style.width=((S.xp-a)/(b-a)*100)+'%';
- $('streak').textContent=S.streak;
- document.body.classList.toggle('night',S.sleeping);$('zzz').hidden=!S.sleeping;
- $('feed').disabled=$('play').disabled=S.sleeping;
- $('sleep').innerHTML=S.sleeping?'<span>☀️</span>Wake':'<span>🌙</span>Sleep';
- try{const c=S.sleeping?'#16142a':'#F8F7F3';tg&&(tg.setHeaderColor(c),tg.setBackgroundColor(c))}catch(e){}
- if(Date.now()<lock)return;
- const [f,t]=mood();face(f);
- if(Date.now()>sayTimer){if(t){if($('say').textContent!==t)say(t)}else if(Date.now()-lastIdle>9000){lastIdle=Date.now();say(idle[Math.floor(Math.random()*idle.length)])}}
-}
-function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800)}
-function boing(){wrap.classList.remove('boing');void wrap.offsetWidth;wrap.classList.add('boing')}
-function react(f,ms){lock=Date.now()+ms;face(f);setTimeout(render,ms+20)}
-function blink(){if(!S.sleeping){cat.classList.add('blink');setTimeout(()=>cat.classList.remove('blink'),200)}setTimeout(blink,2500+Math.random()*3000)}
-let petCd=0;
-wrap.addEventListener('click',e=>{
- if(S.sleeping){say('shhh… 😴',1800);return}
- if(Date.now()<petCd)return;petCd=Date.now()+700;
- S.fun=clamp(S.fun+3);addXp(1);boing();haptic();react('happy',900);
- const r=wrap.getBoundingClientRect();for(let i=0;i<3;i++){const h=document.createElement('span');h.className='fx heart';h.textContent=['💗','💖','✨'][i];
-  h.style.left=(e.clientX-r.left-10+(i-1)*14)+'px';h.style.top=(e.clientY-r.top-20)+'px';h.style.setProperty('--x',((i-1)*30)+'px');h.style.animationDelay=i*.08+'s';wrap.appendChild(h);setTimeout(()=>h.remove(),1200)}
- if(Math.random()<.35)say(['purrr…','again.','ok you can stay','*happy cat noises*'][Math.floor(Math.random()*4)],1800);
- save();render()});
-$('feed').onclick=()=>{
- if(S.food>92){say("i'm full. pay me in attention.",2200);react('smug',800);return}
- const b=$('feed').getBoundingClientRect(),c=wrap.getBoundingClientRect(),f=document.createElement('span');f.className='fx';f.textContent='🐟';f.style.position='fixed';f.style.fontSize='30px';
- f.style.left=(b.left+b.width/2-15)+'px';f.style.top=(b.top)+'px';document.body.appendChild(f);
- const dx=c.left+c.width*.5-(b.left+b.width/2),dy=c.top+c.height*.72-b.top;
- f.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx*.5}px,${dy-80}px) rotate(180deg)`},{transform:`translate(${dx}px,${dy}px) rotate(360deg) scale(.4)`,opacity:.2}],{duration:650,easing:'ease-in'}).onfinish=()=>{f.remove();
-  react('eat',1100);haptic('medium');S.food=clamp(S.food+25);addXp(3);say(['nom nom','5 stars. would eat again','more fish. now.'][Math.floor(Math.random()*3)],1800);save();
-  setTimeout(()=>{react('happy',700)},1100)}};
-let yarnOn=false;
-$('play').onclick=()=>{
- if(yarnOn)return;if(S.energy<10){say('too tired… 😪',2000);return}
- yarnOn=true;let hits=0;const st=$('stage'),y=document.createElement('div');y.className='yarn';
- y.innerHTML='<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="#FF3DA5"/><path d="M8 20 Q27 30 46 18 M6 32 Q27 42 48 30 M18 6 Q28 27 16 48 M34 5 Q24 27 38 49" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/></svg>';
- const move=()=>{const w=st.clientWidth-60,h=st.clientHeight-60;y.style.left=(Math.random()*w)+'px';y.style.top=(Math.random()*h*.8)+'px'};
- move();st.appendChild(y);say('catch the yarn! 3 taps',2500);face('smug');lock=Date.now()+9000;
- const end=(win)=>{yarnOn=false;clearInterval(iv);clearTimeout(to);y.remove();lock=0;
-  if(win){S.fun=clamp(S.fun+25);S.energy=clamp(S.energy-8);addXp(5);react('happy',1300);boing();haptic('heavy');say('gg. i let you win.',2200)}
-  else{react('smug',800);say('too slow 😏',2000)}save();render()};
- y.addEventListener('pointerdown',ev=>{ev.stopPropagation();hits++;haptic('medium');if(hits>=3)end(true);else move()});
- const iv=setInterval(move,1100),to=setTimeout(()=>end(false),8000)};
-$('sleep').onclick=()=>{S.sleeping=!S.sleeping;haptic();if(!S.sleeping){react('happy',900);say('good morning, human ☀️',2000);boing()}save();render()};
-$('share').onclick=()=>{const url='https://t.me/PokkoStore_Bot',text=`Meet my Pokko 😼 Lv ${lvl()}, 🔥${S.streak} days. Get your own:`;
- const s='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);
- try{tg?tg.openTelegramLink(s):window.open(s,'_blank')}catch(e){window.open(s,'_blank')}};
-setInterval(()=>{decay(1/6);save();render()},10000);
-load(()=>{
- const away=Math.min((Date.now()-S.last)/60000,60*24);decay(away);
- const t=today();if(S.day!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.day===y?S.streak+1:1;S.day=t;addXp(10);setTimeout(()=>toast('Daily visit +10 XP · 🔥 '+S.streak),900)}
- if(away>180&&!S.sleeping)setTimeout(()=>say(S.food<25?'you left me. and the fish. 😾':'oh. you\'re back. cool. whatever.',3000),400),sayTimer=Date.now()+3400;
- save();render();setTimeout(blink,2000)});
-if(tg){try{tg.ready();tg.expand();tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
+const wrap=document.getElementById('catwrap'),cat=document.getElementById('cat'),eL=document.getElementById('eL'),eR=document.getElementById('eR');
+function look(cx,cy){const r=cat.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height*.55),d=Math.hypot(dx,dy)||1,m=Math.min(3.2,d/60);
+ const t=`translate(${(dx/d*m).toFixed(2)}px,${(dy/d*m).toFixed(2)}px)`;eL.style.transform=eR.style.transform=t;}
+addEventListener('pointermove',e=>look(e.clientX,e.clientY));
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=cat.getBoundingClientRect();look(r.left+r.width/2+e.gamma*6,r.top+r.height/2+(e.beta-40)*6)});
+function blink(){cat.classList.add('blink');setTimeout(()=>cat.classList.remove('blink'),200);setTimeout(blink,2200+Math.random()*3200)}
+setTimeout(blink,2000);
+if(!matchMedia('(pointer:coarse)').matches)wrap.querySelector('.lbl').textContent='CLICK';
+function demo(){if(wrap.classList.contains('tapped'))return;wrap.classList.add('demo');setTimeout(()=>wrap.classList.remove('demo'),1950);setTimeout(demo,4200)}
+setTimeout(demo,2100);
+const cols=['#D4FF3A','#FF3DA5','#111','#D4FF3A','#FF3DA5'];
+wrap.addEventListener('click',()=>{wrap.classList.add('tapped');wrap.classList.remove('demo','boing');void wrap.offsetWidth;wrap.classList.add('boing');cat.classList.add('win');
+ for(let i=0;i<12;i++){const d=document.createElement('i');d.className='boom';const a=i/12*Math.PI*2+Math.random()*.4,r=70+Math.random()*50;
+  d.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;background:${cols[i%5]};width:${9+Math.random()*9}px;height:${9+Math.random()*9}px`;wrap.appendChild(d);setTimeout(()=>d.remove(),750)}
+ clearTimeout(wrap._t);wrap._t=setTimeout(()=>cat.classList.remove('win'),1300);if(navigator.vibrate)navigator.vibrate(15)});
+wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wrap.click()}});
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#F8F7F3');tg.setBackgroundColor('#F8F7F3');tg.BackButton.hide()}catch(e){}}
+let adopted=false;try{adopted=!!localStorage.getItem('pokko')}catch(e){}
+try{if(!adopted&&tg&&tg.CloudStorage&&tg.isVersionAtLeast('6.9'))tg.CloudStorage.getItem('pokko',(e,v)=>{if(v)adopted=true})}catch(e){}
+function go(){document.body.classList.add('leave');setTimeout(()=>location.href='pet.html',380)}
+const openSheet=()=>document.body.classList.add('open'),closeSheet=()=>document.body.classList.remove('open');
+wrap.addEventListener('click',()=>{try{tg&&tg.HapticFeedback.impactOccurred('medium')}catch(e){}clearTimeout(wrap._s);wrap._s=setTimeout(()=>adopted?go():openSheet(),650)});
+document.getElementById('yes').onclick=()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}go()};
+document.getElementById('no').onclick=closeSheet;document.getElementById('sbg').onclick=closeSheet;
 </script></body></html>
