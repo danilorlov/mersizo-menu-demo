@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokko Store — coming soon</title><meta name="description" content="Pokko Store — casual games in Telegram. Coming soon.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20100%20112%22%3E%3Cpath%20d%3D%22M24%2052%20L30%2016%20L54%2036%20H74%20L98%2016%20L104%2052%20V90%20Q104%20110%2084%20110%20H44%20Q24%20110%2024%2090%20Z%22%20fill%3D%22%23D4FF3A%22%20stroke%3D%22%23D4FF3A%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2026%20L36%2044%20L48%2036Z%20M94%2026%20L92%2044%20L80%2036Z%22%20fill%3D%22%23FF3DA5%22/%3E%3Cpath%20d%3D%22M34%2063%20A12%2012%200%200%200%2058%2063%20Z%22%20fill%3D%22%23111%22/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2262%22%20r%3D%2212%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M50%2084%20Q57%2093%2064%2084%20Q71%2093%2078%2084%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{--bg:#F8F7F3;--ink:#111;--lime:#D4FF3A;--pink:#FF3DA5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.mark{display:flex;align-items:center;gap:clamp(6px,1.5vw,18px)}
+.catwrap{width:clamp(110px,17vw,190px);position:relative;animation:drop .95s cubic-bezier(.3,1.4,.5,1) both;cursor:pointer}
+.cat{display:block;width:100%;overflow:visible;animation:float 3.6s ease-in-out 1.2s infinite alternate;transform-origin:50% 90%}
+.shadow{position:absolute;left:18%;right:18%;bottom:-6%;height:9%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.22),transparent 70%);animation:shad 3.6s ease-in-out 1.2s infinite alternate}
+.catwrap.boing .cat{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
+.word{width:clamp(190px,31vw,350px);overflow:visible}
+.L{transform-box:fill-box;transform-origin:50% 100%;animation:pop .7s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.55s + var(--i)*.09s)}
+.eye{transition:transform .25s ease-out} .lid{transform-box:fill-box;transform-origin:50% 50%}
+.blink .eyes{animation:blink .18s ease-in-out} .eyes{transform-box:fill-box;transform-origin:50% 50%}
+.face-win{opacity:0} .win .face-win{opacity:1} .win .face-main{opacity:0}
+.soon{margin-top:clamp(30px,6vh,60px);font-size:clamp(13px,1.3vw,17px);letter-spacing:.34em;color:#1b1b1b;padding-left:.34em;animation:fade 1.2s ease 1.3s both}
+.soon i{font-style:normal;animation:dot 1.4s infinite both} .soon i:nth-child(2){animation-delay:.2s} .soon i:nth-child(3){animation-delay:.4s}
+@keyframes drop{0%{transform:translateY(-70vh) scale(.85);opacity:0}55%{transform:translateY(0) scale(1.12,.86);opacity:1}75%{transform:scale(.95,1.06)}100%{transform:none}}
+@keyframes float{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-8px) rotate(3deg)}}
+@keyframes shad{from{transform:scaleX(1);opacity:1}to{transform:scaleX(.82);opacity:.6}}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.15,.85) translateY(4px)}60%{transform:scale(.92,1.1) translateY(-14px) rotate(-6deg)}100%{transform:none}}
+@keyframes pop{0%{transform:translateY(40px) scale(.2);opacity:0}100%{transform:none;opacity:1}}
+@keyframes blink{50%{transform:scaleY(.1)}}
+@keyframes fade{from{opacity:0;letter-spacing:.7em}to{opacity:1}}
+@keyframes dot{0%,80%,100%{opacity:.15}40%{opacity:1}}
+@media (max-width:560px){.mark{flex-direction:column;gap:22px}.word{width:62vw}.catwrap{width:36vw}}
+.wordbox{position:relative;display:flex;flex-direction:column;align-items:flex-end}
+.store{margin-top:-4px;margin-right:4%;padding:.32em .9em .3em;border-radius:999px;font:800 clamp(14px,1.6vw,20px)/1 Inter,-apple-system,sans-serif;letter-spacing:.32em;padding-right:.58em;color:#111;
+background:linear-gradient(180deg,#F0FF9A 0%,#D4FF3A 45%,#B9E61F 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 4px rgba(90,120,0,.35),0 6px 14px rgba(150,190,0,.28);
+transform:rotate(-4deg);animation:badge .7s cubic-bezier(.3,1.8,.5,1) 1.15s both}
+@keyframes badge{0%{transform:rotate(-30deg) scale(0);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:1}}
+@media (max-width:560px){.wordbox{align-items:center}.store{margin-right:0}}
+.tap{position:absolute;left:76%;top:86%;width:0;height:0;pointer-events:none;z-index:3;opacity:0}
+.tap .dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.6);border:1.5px solid rgba(17,17,17,.35);box-shadow:0 4px 14px rgba(0,0,0,.15);backdrop-filter:blur(3px)}
+.tap .rip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(17,17,17,.45);opacity:0}
+.tap .lbl{position:absolute;left:32px;top:14px;font:600 11px/1 Inter,-apple-system,sans-serif;letter-spacing:.3em;color:#111;opacity:.7}
+.demo .tap{animation:tapwrap 1.9s ease both}
+.demo .tap .dot{animation:tapdot 1.9s cubic-bezier(.4,0,.2,1) both}
+.demo .tap .rip{animation:taprip 1.9s ease-out both}
+.demo .cat{animation:squish 1.9s ease both}
+@keyframes tapwrap{0%{opacity:0;transform:translate(46px,40px)}22%{opacity:1}48%{transform:none}85%{opacity:1}100%{opacity:0;transform:none}}
+@keyframes tapdot{0%,48%{transform:scale(1)}56%{transform:scale(.72)}68%,100%{transform:scale(1)}}
+@keyframes taprip{0%,54%{opacity:0;transform:scale(.7)}58%{opacity:.9}100%{opacity:0;transform:scale(2.6)}}
+@keyframes squish{0%,53%{transform:none}60%{transform:scale(1.07,.92)}72%{transform:scale(.97,1.04)}84%,100%{transform:none}}
+.tapped .tap{display:none}
+.boom{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;z-index:4;animation:boom .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes boom{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="gloss" x="-25%" y="-25%" width="150%" height="170%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>
+ <feSpecularLighting in="b" surfaceScale="4" specularConstant="1.25" specularExponent="26" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+ <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+ <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".85" result="lit"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="eb"/>
+ <feOffset in="eb" dx="0" dy="-1.5" result="eo"/>
+ <feComposite in="SourceAlpha" in2="eo" operator="out" result="rim"/>
+ <feFlood flood-color="#000" flood-opacity=".25"/><feComposite in2="rim" operator="in" result="rimc"/>
+ <feMerge><feMergeNode in="lit"/><feMergeNode in="rimc"/></feMerge>
+</filter></defs></svg>
+<div class="mark">
+ <div class="catwrap" id="catwrap" role="button" tabindex="0" aria-label="Tap the Pokko cat">
+  <svg class="cat" id="cat" viewBox="14 6 100 112">
+   <path d="M24 52 L30 16 L54 36 H74 L98 16 L104 52 V90 Q104 110 84 110 H44 Q24 110 24 90 Z" fill="#D4FF3A" stroke="#D4FF3A" stroke-width="8" stroke-linejoin="round" filter="url(#gloss)"/>
+   <path d="M34 26 L36 44 L48 36Z M94 26 L92 44 L80 36Z" fill="#FF3DA5" stroke="#FF3DA5" stroke-width="3" stroke-linejoin="round"/>
+   <ellipse cx="38" cy="80" rx="7" ry="4.5" fill="#FF3DA5" opacity=".85"/><ellipse cx="90" cy="80" rx="7" ry="4.5" fill="#FF3DA5" opacity=".85"/>
+   <g class="face-main">
+    <g class="eyes" id="eyes">
+     <g class="eye" id="eL"><path d="M36 63 A10 10 0 0 0 56 63 Z" fill="#111"/><circle cx="50" cy="67" r="2.6" fill="#fff"/></g>
+     <g class="eye" id="eR"><circle cx="80" cy="62" r="10" fill="#111"/><circle cx="83.5" cy="58.5" r="3.2" fill="#fff"/></g>
+    </g>
+    <path d="M35 62 H57" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+    <path d="M52 82 Q58 90 64 82 Q70 90 76 82" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 86 L72 86 L70 92 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+   </g>
+   <g class="face-win">
+    <path d="M37 66 L46 57 L55 66 M73 66 L82 57 L91 66" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 78 H78 Q76 96 64 96 Q52 96 50 78 Z" fill="#111"/><path d="M57 90 Q64 84 71 90 Q68 96 64 96 Q60 96 57 90Z" fill="#FF3DA5"/>
+   </g>
+  </svg>
+  <div class="shadow"></div>
+  <div class="tap" aria-hidden="true"><span class="rip"></span><span class="dot"></span><span class="lbl">TAP</span></div>
+ </div>
+ <div class="wordbox"><svg class="word" viewBox="-15 -41 306 120" role="img" aria-label="pokko store">
+  <g fill="none" stroke="#111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" filter="url(#gloss)"><g class="L" style="--i:0"><g transform="translate(0 0)"><path d="M0 2V64"/><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:1"><g transform="translate(63 0)"><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:2"><g transform="translate(126 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:3"><g transform="translate(181 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:4"><g transform="translate(236 0)"><circle cx="20" cy="20" r="20"/><path d="M3 4 L1 -22 L18 -6 M37 4 L39 -22 L22 -6"/></g></g></g>
+ </svg><div class="store">STORE</div></div>
+</div>
+<div class="soon">COMING SOON<i>.</i><i>.</i><i>.</i></div>
+<script>
+const wrap=document.getElementById('catwrap'),cat=document.getElementById('cat'),eL=document.getElementById('eL'),eR=document.getElementById('eR');
+function look(cx,cy){const r=cat.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height*.55),d=Math.hypot(dx,dy)||1,m=Math.min(3.2,d/60);
+ const t=`translate(${(dx/d*m).toFixed(2)}px,${(dy/d*m).toFixed(2)}px)`;eL.style.transform=eR.style.transform=t;}
+addEventListener('pointermove',e=>look(e.clientX,e.clientY));
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=cat.getBoundingClientRect();look(r.left+r.width/2+e.gamma*6,r.top+r.height/2+(e.beta-40)*6)});
+function blink(){cat.classList.add('blink');setTimeout(()=>cat.classList.remove('blink'),200);setTimeout(blink,2200+Math.random()*3200)}
+setTimeout(blink,2000);
+if(!matchMedia('(pointer:coarse)').matches)wrap.querySelector('.lbl').textContent='CLICK';
+function demo(){if(wrap.classList.contains('tapped'))return;wrap.classList.add('demo');setTimeout(()=>wrap.classList.remove('demo'),1950);setTimeout(demo,4200)}
+setTimeout(demo,2100);
+const cols=['#D4FF3A','#FF3DA5','#111','#D4FF3A','#FF3DA5'];
+wrap.addEventListener('click',()=>{wrap.classList.add('tapped');wrap.classList.remove('demo','boing');void wrap.offsetWidth;wrap.classList.add('boing');cat.classList.add('win');
+ for(let i=0;i<12;i++){const d=document.createElement('i');d.className='boom';const a=i/12*Math.PI*2+Math.random()*.4,r=70+Math.random()*50;
+  d.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;background:${cols[i%5]};width:${9+Math.random()*9}px;height:${9+Math.random()*9}px`;wrap.appendChild(d);setTimeout(()=>d.remove(),750)}
+ clearTimeout(wrap._t);wrap._t=setTimeout(()=>cat.classList.remove('win'),1300);if(navigator.vibrate)navigator.vibrate(15)});
+wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wrap.click()}});
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#F8F7F3');tg.setBackgroundColor('#F8F7F3');tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}
+ wrap.addEventListener('click',()=>{try{tg.HapticFeedback.impactOccurred('medium')}catch(e){}})}
+</script></body></html>
