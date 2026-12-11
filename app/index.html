@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pokko Store — coming soon</title><meta name="description" content="Pokko Store — casual games in Telegram. Coming soon.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20100%20112%22%3E%3Cpath%20d%3D%22M24%2052%20L30%2016%20L54%2036%20H74%20L98%2016%20L104%2052%20V90%20Q104%20110%2084%20110%20H44%20Q24%20110%2024%2090%20Z%22%20fill%3D%22%23D4FF3A%22%20stroke%3D%22%23D4FF3A%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2026%20L36%2044%20L48%2036Z%20M94%2026%20L92%2044%20L80%2036Z%22%20fill%3D%22%23FF3DA5%22/%3E%3Cpath%20d%3D%22M34%2063%20A12%2012%200%200%200%2058%2063%20Z%22%20fill%3D%22%23111%22/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2262%22%20r%3D%2212%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M50%2084%20Q57%2093%2064%2084%20Q71%2093%2078%2084%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
@@ -130,7 +130,7 @@ const tg=window.Telegram&&Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#F8F7F3');tg.setBackgroundColor('#F8F7F3');tg.BackButton.hide()}catch(e){}}
 let adopted=false;try{adopted=!!localStorage.getItem('pokko')}catch(e){}
 try{if(!adopted&&tg&&tg.CloudStorage&&tg.isVersionAtLeast('6.9'))tg.CloudStorage.getItem('pokko',(e,v)=>{if(v)adopted=true})}catch(e){}
-function go(){document.body.classList.add('leave');setTimeout(()=>location.href='pet.html',380)}
+function go(){document.body.classList.add('leave');setTimeout(()=>location.href='pet.html?v=3',380)}
 const openSheet=()=>{if(adopted){document.querySelector('#sheet h2').textContent='Missed me? 😼';document.querySelector('#sheet p').innerHTML='Games are still cooking.<br>Wanna hang out with me meanwhile?';document.getElementById('yes').textContent="Yes, let's hang out 🐟";document.getElementById('no').textContent='Not now'}document.body.classList.add('open')},closeSheet=()=>document.body.classList.remove('open');
 wrap.addEventListener('click',()=>{try{tg&&tg.HapticFeedback.impactOccurred('medium')}catch(e){}clearTimeout(wrap._s);wrap._s=setTimeout(openSheet,650)});
 document.getElementById('yes').onclick=()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}go()};
