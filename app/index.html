@@ -131,8 +131,8 @@ if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#F8F7F3');tg.setBackgroundC
 let adopted=false;try{adopted=!!localStorage.getItem('pokko')}catch(e){}
 try{if(!adopted&&tg&&tg.CloudStorage&&tg.isVersionAtLeast('6.9'))tg.CloudStorage.getItem('pokko',(e,v)=>{if(v)adopted=true})}catch(e){}
 function go(){document.body.classList.add('leave');setTimeout(()=>location.href='pet.html',380)}
-const openSheet=()=>document.body.classList.add('open'),closeSheet=()=>document.body.classList.remove('open');
-wrap.addEventListener('click',()=>{try{tg&&tg.HapticFeedback.impactOccurred('medium')}catch(e){}clearTimeout(wrap._s);wrap._s=setTimeout(()=>adopted?go():openSheet(),650)});
+const openSheet=()=>{if(adopted){document.querySelector('#sheet h2').textContent='Missed me? 😼';document.querySelector('#sheet p').innerHTML='Games are still cooking.<br>Wanna hang out with me meanwhile?';document.getElementById('yes').textContent="Yes, let's hang out 🐟";document.getElementById('no').textContent='Not now'}document.body.classList.add('open')},closeSheet=()=>document.body.classList.remove('open');
+wrap.addEventListener('click',()=>{try{tg&&tg.HapticFeedback.impactOccurred('medium')}catch(e){}clearTimeout(wrap._s);wrap._s=setTimeout(openSheet,650)});
 document.getElementById('yes').onclick=()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}go()};
 document.getElementById('no').onclick=closeSheet;document.getElementById('sbg').onclick=closeSheet;
 </script></body></html>
