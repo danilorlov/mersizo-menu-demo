@@ -59,11 +59,21 @@ transition:transform .5s cubic-bezier(.3,1.25,.5,1);box-shadow:0 -10px 40px rgba
 background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3),0 8px 18px rgba(150,190,0,.28)}
 .sheet .yes:active{transform:scale(.97)} .sheet .no{margin-top:10px;width:100%;border:0;background:none;padding:12px;font:600 14px Inter,sans-serif;color:#8a877f;cursor:pointer}
 body.leave .mark,body.leave .soon,body.leave .sheet{transition:opacity .35s,transform .35s;opacity:0;transform:scale(.96)}
-.game{margin-top:22px;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:10px 18px 10px 12px;
-font:800 14px Inter,-apple-system,sans-serif;color:#111;letter-spacing:.02em;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 22px rgba(0,0,0,.10);animation:fade 1s ease 1.8s both;-webkit-tap-highlight-color:transparent}
-.game .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,120,0,.3)}
-.game small{display:block;font-weight:600;font-size:10px;letter-spacing:.24em;color:#FF3DA5}
-.game:active{transform:scale(.96)}
+.gcard{margin-top:clamp(18px,3vh,30px);width:min(88vw,400px);border:0;padding:0;text-align:left;cursor:pointer;border-radius:26px;overflow:hidden;background:#fff;
+box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 34px rgba(60,40,0,.14);animation:cardin .8s cubic-bezier(.3,1.4,.5,1) 1.7s both;-webkit-tap-highlight-color:transparent;font-family:Inter,-apple-system,sans-serif;position:relative}
+.gcard:active{transform:scale(.97)}
+.gcover{position:relative;aspect-ratio:1200/660;background:#f1e3c4 url(../games/cheese-panic/cover.jpg) center/cover;overflow:hidden}
+.gcover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out 2.6s infinite}
+.gtag{position:absolute;right:12px;top:12px;background:#111;color:#D4FF3A;font-weight:800;font-size:10.5px;letter-spacing:.18em;padding:6px 10px;border-radius:999px}
+.gtag b{color:#fff;font-weight:800}
+.gbody{display:flex;align-items:center;gap:12px;padding:13px 14px 14px 16px}
+.gbody h3{margin:0;font-size:18px;letter-spacing:-.2px;color:#111}
+.gbody p{margin:3px 0 0;font-size:12.5px;line-height:1.35;color:#6f6b62}
+.gplay{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;padding:11px 16px;border-radius:16px;font-weight:800;font-size:14px;color:#111;
+background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3),0 6px 14px rgba(150,190,0,.28)}
+@keyframes cardin{0%{opacity:0;transform:translateY(40px) scale(.94)}100%{opacity:1;transform:none}}
+@keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+@media (max-width:560px){.mark{flex-direction:row!important;gap:10px!important}.catwrap{width:24vw!important}.word{width:46vw!important}.wordbox{align-items:flex-end!important}.store{margin-right:4%!important}.soon{margin-top:clamp(18px,3.5vh,34px)!important;font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -105,8 +115,11 @@ font:800 14px Inter,-apple-system,sans-serif;color:#111;letter-spacing:.02em;bac
   <g fill="none" stroke="#111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" filter="url(#gloss)"><g class="L" style="--i:0"><g transform="translate(0 0)"><path d="M0 2V64"/><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:1"><g transform="translate(63 0)"><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:2"><g transform="translate(126 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:3"><g transform="translate(181 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:4"><g transform="translate(236 0)"><circle cx="20" cy="20" r="20"/><path d="M3 4 L1 -22 L18 -6 M37 4 L39 -22 L22 -6"/></g></g></g>
  </svg><div class="store">STORE</div></div>
 </div>
-<div class="soon">COMING SOON<i>.</i><i>.</i><i>.</i></div>
-<button class="game" id="game"><span class="ic">🧀</span><span style="text-align:left"><small>NEW GAME · PLAY NOW</small>Cheese Panic</span></button>
+<div class="soon">MORE GAMES COMING SOON<i>.</i><i>.</i><i>.</i></div>
+<button class="gcard" id="game" aria-label="Play Cheese Panic">
+ <div class="gcover"><span class="gtag">NEW <b>·</b> DAILY HEIST</span></div>
+ <div class="gbody"><div><h3>Cheese Panic</h3><p>Sneak past the cat, haul the cheese home. New map every day.</p></div><span class="gplay">Play ▶</span></div>
+</button>
 <div class="sheet-bg" id="sbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-label="Adopt Pokko">
  <img src="../favicon.svg" alt="">
@@ -136,7 +149,7 @@ const tg=window.Telegram&&Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#F8F7F3');tg.setBackgroundColor('#F8F7F3');tg.BackButton.hide()}catch(e){}}
 let adopted=false;try{adopted=!!localStorage.getItem('pokko')}catch(e){}
 try{if(!adopted&&tg&&tg.CloudStorage&&tg.isVersionAtLeast('6.9'))tg.CloudStorage.getItem('pokko',(e,v)=>{if(v)adopted=true})}catch(e){}
-function go(){document.body.classList.add('leave');setTimeout(()=>location.href='pet.html?v=4',380)}
+function go(){document.body.classList.add('leave');setTimeout(()=>location.href='pet.html?v=5',380)}
 const openSheet=()=>{if(adopted){document.querySelector('#sheet h2').textContent='Missed me? 😼';document.querySelector('#sheet p').innerHTML='Games are still cooking.<br>Wanna hang out with me meanwhile?';document.getElementById('yes').textContent="Yes, let's hang out 🐟";document.getElementById('no').textContent='Not now'}document.body.classList.add('open')},closeSheet=()=>document.body.classList.remove('open');
 wrap.addEventListener('click',()=>{try{tg&&tg.HapticFeedback.impactOccurred('medium')}catch(e){}clearTimeout(wrap._s);wrap._s=setTimeout(openSheet,650)});
 document.getElementById('yes').onclick=()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}go()};
