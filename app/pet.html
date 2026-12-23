@@ -172,5 +172,5 @@ load(()=>{
  const t=today();if(S.day!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.day===y?S.streak+1:1;S.day=t;addXp(10);setTimeout(()=>toast('Daily visit +10 XP · 🔥 '+S.streak),900)}
  if(away>180&&!S.sleeping)setTimeout(()=>say(S.food<25?'you left me. and the fish. 😾':'oh. you\'re back. cool. whatever.',3000),400),sayTimer=Date.now()+3400;
  save();render();setTimeout(blink,2000)});
-if(tg){try{tg.BackButton.show();tg.BackButton.onClick(()=>{location.href='./?v=5'});}catch(e){}try{tg.ready();tg.expand();tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
+if(tg){try{tg.BackButton.show();tg.BackButton.onClick(()=>{location.href='./?v=6'});}catch(e){}try{tg.ready();tg.expand();tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
 </script></body></html>

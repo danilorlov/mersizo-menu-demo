@@ -1,82 +1,67 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pokko Store — coming soon</title><meta name="description" content="Pokko Store — casual games in Telegram. Coming soon.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20100%20112%22%3E%3Cpath%20d%3D%22M24%2052%20L30%2016%20L54%2036%20H74%20L98%2016%20L104%2052%20V90%20Q104%20110%2084%20110%20H44%20Q24%20110%2024%2090%20Z%22%20fill%3D%22%23D4FF3A%22%20stroke%3D%22%23D4FF3A%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2026%20L36%2044%20L48%2036Z%20M94%2026%20L92%2044%20L80%2036Z%22%20fill%3D%22%23FF3DA5%22/%3E%3Cpath%20d%3D%22M34%2063%20A12%2012%200%200%200%2058%2063%20Z%22%20fill%3D%22%23111%22/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2262%22%20r%3D%2212%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M50%2084%20Q57%2093%2064%2084%20Q71%2093%2078%2084%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pokko Store</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20100%20112%22%3E%3Cpath%20d%3D%22M24%2052%20L30%2016%20L54%2036%20H74%20L98%2016%20L104%2052%20V90%20Q104%20110%2084%20110%20H44%20Q24%20110%2024%2090%20Z%22%20fill%3D%22%23D4FF3A%22%20stroke%3D%22%23D4FF3A%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2026%20L36%2044%20L48%2036Z%20M94%2026%20L92%2044%20L80%2036Z%22%20fill%3D%22%23FF3DA5%22/%3E%3Cpath%20d%3D%22M34%2063%20A12%2012%200%200%200%2058%2063%20Z%22%20fill%3D%22%23111%22/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2262%22%20r%3D%2212%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M50%2084%20Q57%2093%2064%2084%20Q71%2093%2078%2084%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
-:root{--bg:#F8F7F3;--ink:#111;--lime:#D4FF3A;--pink:#FF3DA5}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-.mark{display:flex;align-items:center;gap:clamp(6px,1.5vw,18px)}
-.catwrap{width:clamp(110px,17vw,190px);position:relative;animation:drop .95s cubic-bezier(.3,1.4,.5,1) both;cursor:pointer}
-.cat{display:block;width:100%;overflow:visible;animation:float 3.6s ease-in-out 1.2s infinite alternate;transform-origin:50% 90%}
-.shadow{position:absolute;left:18%;right:18%;bottom:-6%;height:9%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.22),transparent 70%);animation:shad 3.6s ease-in-out 1.2s infinite alternate}
-.catwrap.boing .cat{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
-.word{width:clamp(190px,31vw,350px);overflow:visible}
-.L{transform-box:fill-box;transform-origin:50% 100%;animation:pop .7s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.55s + var(--i)*.09s)}
-.eye{transition:transform .25s ease-out} .lid{transform-box:fill-box;transform-origin:50% 50%}
-.blink .eyes{animation:blink .18s ease-in-out} .eyes{transform-box:fill-box;transform-origin:50% 50%}
-.face-win{opacity:0} .win .face-win{opacity:1} .win .face-main{opacity:0}
-.soon{margin-top:clamp(30px,6vh,60px);font-size:clamp(13px,1.3vw,17px);letter-spacing:.34em;color:#1b1b1b;padding-left:.34em;animation:fade 1.2s ease 1.3s both}
-.soon i{font-style:normal;animation:dot 1.4s infinite both} .soon i:nth-child(2){animation-delay:.2s} .soon i:nth-child(3){animation-delay:.4s}
-@keyframes drop{0%{transform:translateY(-70vh) scale(.85);opacity:0}55%{transform:translateY(0) scale(1.12,.86);opacity:1}75%{transform:scale(.95,1.06)}100%{transform:none}}
-@keyframes float{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-8px) rotate(3deg)}}
-@keyframes shad{from{transform:scaleX(1);opacity:1}to{transform:scaleX(.82);opacity:.6}}
-@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.15,.85) translateY(4px)}60%{transform:scale(.92,1.1) translateY(-14px) rotate(-6deg)}100%{transform:none}}
-@keyframes pop{0%{transform:translateY(40px) scale(.2);opacity:0}100%{transform:none;opacity:1}}
-@keyframes blink{50%{transform:scaleY(.1)}}
-@keyframes fade{from{opacity:0;letter-spacing:.7em}to{opacity:1}}
-@keyframes dot{0%,80%,100%{opacity:.15}40%{opacity:1}}
-@media (max-width:560px){.mark{flex-direction:column;gap:22px}.word{width:62vw}.catwrap{width:36vw}}
-.wordbox{position:relative;display:flex;flex-direction:column;align-items:flex-end}
-.store{margin-top:-4px;margin-right:4%;padding:.32em .9em .3em;border-radius:999px;font:800 clamp(14px,1.6vw,20px)/1 Inter,-apple-system,sans-serif;letter-spacing:.32em;padding-right:.58em;color:#111;
-background:linear-gradient(180deg,#F0FF9A 0%,#D4FF3A 45%,#B9E61F 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 4px rgba(90,120,0,.35),0 6px 14px rgba(150,190,0,.28);
-transform:rotate(-4deg);animation:badge .7s cubic-bezier(.3,1.8,.5,1) 1.15s both}
-@keyframes badge{0%{transform:rotate(-30deg) scale(0);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:1}}
-@media (max-width:560px){.wordbox{align-items:center}.store{margin-right:0}}
-.tap{position:absolute;left:76%;top:86%;width:0;height:0;pointer-events:none;z-index:3;opacity:0}
-.tap .dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.6);border:1.5px solid rgba(17,17,17,.35);box-shadow:0 4px 14px rgba(0,0,0,.15);backdrop-filter:blur(3px)}
-.tap .rip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(17,17,17,.45);opacity:0}
-.tap .lbl{position:absolute;left:32px;top:14px;font:600 11px/1 Inter,-apple-system,sans-serif;letter-spacing:.3em;color:#111;opacity:.7}
-.demo .tap{animation:tapwrap 1.9s ease both}
-.demo .tap .dot{animation:tapdot 1.9s cubic-bezier(.4,0,.2,1) both}
-.demo .tap .rip{animation:taprip 1.9s ease-out both}
-.demo .cat{animation:squish 1.9s ease both}
-@keyframes tapwrap{0%{opacity:0;transform:translate(46px,40px)}22%{opacity:1}48%{transform:none}85%{opacity:1}100%{opacity:0;transform:none}}
-@keyframes tapdot{0%,48%{transform:scale(1)}56%{transform:scale(.72)}68%,100%{transform:scale(1)}}
-@keyframes taprip{0%,54%{opacity:0;transform:scale(.7)}58%{opacity:.9}100%{opacity:0;transform:scale(2.6)}}
-@keyframes squish{0%,53%{transform:none}60%{transform:scale(1.07,.92)}72%{transform:scale(.97,1.04)}84%,100%{transform:none}}
-.tapped .tap{display:none}
-.boom{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;z-index:4;animation:boom .7s cubic-bezier(.2,.7,.3,1) forwards}
-@keyframes boom{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
-.sheet-bg{position:fixed;inset:0;background:rgba(17,17,17,.28);opacity:0;pointer-events:none;transition:opacity .35s;z-index:20}
-.sheet{position:fixed;left:50%;bottom:0;width:min(100%,460px);transform:translate(-50%,110%);background:#fff;border-radius:28px 28px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));z-index:21;
-transition:transform .5s cubic-bezier(.3,1.25,.5,1);box-shadow:0 -10px 40px rgba(0,0,0,.12);text-align:center;font-family:Inter,-apple-system,sans-serif}
+:root{--bg:#F8F7F3;--ink:#111;--muted:#77746c;--lime:#D4FF3A;--pink:#FF3DA5;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{overflow-x:hidden}
+/* splash */
+.splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease,transform .5s ease}
+.splash.gone{opacity:0;transform:scale(1.04);pointer-events:none}
+.splash .cat{width:min(34vw,170px);overflow:visible;animation:drop .9s cubic-bezier(.3,1.4,.5,1) both}
+.splash .word{width:min(52vw,260px);margin-top:18px;overflow:visible}
+.L{transform-box:fill-box;transform-origin:50% 100%;animation:pop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.45s + var(--i)*.08s)}
+.bar{margin-top:34px;width:120px;height:4px;border-radius:9px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:9px;animation:load 1.5s cubic-bezier(.6,0,.3,1) .2s forwards}
+.face-win{display:none}
+@keyframes drop{0%{transform:translateY(-50vh);opacity:0}60%{transform:translateY(0) scale(1.1,.88);opacity:1}80%{transform:scale(.96,1.05)}100%{transform:none}}
+@keyframes pop{0%{transform:translateY(30px) scale(.2);opacity:0}100%{transform:none;opacity:1}}
+@keyframes load{to{width:100%}}
+/* store */
+.store{max-width:520px;margin:0 auto;padding:14px 16px calc(28px + env(safe-area-inset-bottom));opacity:0;transform:translateY(14px);transition:.5s ease .05s}
+.store.on{opacity:1;transform:none}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font:900 22px/1 "Arial Black",Inter,sans-serif;letter-spacing:-1px}
+.brand img{width:34px;height:34px}
+.brand span{font:800 10px Inter,sans-serif;letter-spacing:.24em;background:var(--lime);padding:5px 8px;border-radius:999px;margin-left:2px}
+.me{border:0;background:var(--card);border-radius:999px;padding:6px 12px 6px 6px;display:flex;align-items:center;gap:7px;font:700 13px Inter,sans-serif;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.07);cursor:pointer}
+.me img{width:26px;height:26px}
+h2.sec{font-size:12px;letter-spacing:.22em;color:var(--muted);font-weight:700;margin:22px 2px 10px}
+.feat{background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(60,40,0,.12)}
+.cover{position:relative;aspect-ratio:1200/660;background:#f1e3c4 url(../games/cheese-panic/cover.jpg) center/cover;cursor:pointer;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5s ease-in-out 1.2s infinite}
+@keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+.tag{position:absolute;right:12px;top:12px;background:#111;color:var(--lime);font-weight:800;font-size:10.5px;letter-spacing:.18em;padding:6px 10px;border-radius:999px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 14px 12px}
+.icon{width:62px;height:62px;border-radius:16px;background:url(../games/cheese-panic/icon.jpg) center/cover;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.row h3{margin:0;font-size:19px;letter-spacing:-.3px} .row p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.play{margin-left:auto;border:0;cursor:pointer;flex:none;padding:12px 20px;border-radius:999px;font:800 15px Inter,sans-serif;color:#111;
+background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3),0 6px 14px rgba(150,190,0,.3)}
+.play:active,.cover:active{transform:scale(.97)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #eee;margin:0 14px;padding:11px 0 12px;text-align:center}
+.stats div{font-size:10.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase} .stats b{display:block;font-size:15px;color:var(--ink);letter-spacing:0;text-transform:none;margin-bottom:2px}
+.stats div+div{border-left:1px solid #eee}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 14px 14px;scroll-snap-type:x mandatory;scrollbar-width:none} .shots::-webkit-scrollbar{display:none}
+.shots img{height:220px;border-radius:16px;scroll-snap-align:start;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.desc{padding:0 16px 18px;font-size:14px;line-height:1.5;color:#3c3a35} .desc b{color:var(--ink)}
+.soon{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ph{background:var(--card);border-radius:20px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.05);text-align:center}
+.ph .art{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:28px;filter:saturate(.9);position:relative;overflow:hidden}
+.ph .art::after{content:"🔒";position:absolute;right:6px;bottom:4px;font-size:14px}
+.ph b{display:block;font-size:12.5px;margin-top:8px} .ph small{font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.foot{margin-top:22px;text-align:center;font-size:11px;letter-spacing:.24em;color:var(--muted)}
+/* adopt sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(17,17,17,.28);opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}
+.sheet{position:fixed;left:50%;bottom:0;width:min(100%,460px);transform:translate(-50%,110%);background:#fff;border-radius:28px 28px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));z-index:61;transition:transform .5s cubic-bezier(.3,1.25,.5,1);text-align:center}
 .open .sheet{transform:translate(-50%,0)} .open .sheet-bg{opacity:1;pointer-events:auto}
 .sheet img{width:74px;margin-top:-62px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
-.sheet h2{margin:10px 0 8px;font-size:22px;letter-spacing:-.3px} .sheet p{margin:0 0 20px;color:#5f5d57;font-size:15px;line-height:1.45}
-.sheet .yes{width:100%;border:0;border-radius:18px;padding:16px;font:800 16px Inter,-apple-system,sans-serif;color:#111;cursor:pointer;
-background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3),0 8px 18px rgba(150,190,0,.28)}
-.sheet .yes:active{transform:scale(.97)} .sheet .no{margin-top:10px;width:100%;border:0;background:none;padding:12px;font:600 14px Inter,sans-serif;color:#8a877f;cursor:pointer}
-body.leave .mark,body.leave .soon,body.leave .sheet{transition:opacity .35s,transform .35s;opacity:0;transform:scale(.96)}
-.gcard{margin-top:clamp(18px,3vh,30px);width:min(88vw,400px);border:0;padding:0;text-align:left;cursor:pointer;border-radius:26px;overflow:hidden;background:#fff;
-box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 34px rgba(60,40,0,.14);animation:cardin .8s cubic-bezier(.3,1.4,.5,1) 1.7s both;-webkit-tap-highlight-color:transparent;font-family:Inter,-apple-system,sans-serif;position:relative}
-.gcard:active{transform:scale(.97)}
-.gcover{position:relative;aspect-ratio:1200/660;background:#f1e3c4 url(../games/cheese-panic/cover.jpg) center/cover;overflow:hidden}
-.gcover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out 2.6s infinite}
-.gtag{position:absolute;right:12px;top:12px;background:#111;color:#D4FF3A;font-weight:800;font-size:10.5px;letter-spacing:.18em;padding:6px 10px;border-radius:999px}
-.gtag b{color:#fff;font-weight:800}
-.gbody{display:flex;align-items:center;gap:12px;padding:13px 14px 14px 16px}
-.gbody h3{margin:0;font-size:18px;letter-spacing:-.2px;color:#111}
-.gbody p{margin:3px 0 0;font-size:12.5px;line-height:1.35;color:#6f6b62}
-.gplay{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;padding:11px 16px;border-radius:16px;font-weight:800;font-size:14px;color:#111;
-background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3),0 6px 14px rgba(150,190,0,.28)}
-@keyframes cardin{0%{opacity:0;transform:translateY(40px) scale(.94)}100%{opacity:1;transform:none}}
-@keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
-@media (max-width:560px){.mark{flex-direction:row!important;gap:10px!important}.catwrap{width:24vw!important}.word{width:46vw!important}.wordbox{align-items:flex-end!important}.store{margin-right:4%!important}.soon{margin-top:clamp(18px,3.5vh,34px)!important;font-size:12px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<svg width="0" height="0" style="position:absolute"><defs>
+.sheet h2{margin:10px 0 8px;font-size:22px} .sheet p{margin:0 0 20px;color:#5f5d57;font-size:15px;line-height:1.45}
+.yes{width:100%;border:0;border-radius:18px;padding:16px;font:800 16px Inter,sans-serif;color:#111;cursor:pointer;background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3)}
+.no{margin-top:10px;width:100%;border:0;background:none;padding:12px;font:600 14px Inter,sans-serif;color:#8a877f;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bar i{width:100%}}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs>
 <filter id="gloss" x="-25%" y="-25%" width="150%" height="170%" color-interpolation-filters="sRGB">
  <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>
  <feSpecularLighting in="b" surfaceScale="4" specularConstant="1.25" specularExponent="26" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
@@ -88,9 +73,7 @@ background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 
  <feFlood flood-color="#000" flood-opacity=".25"/><feComposite in2="rim" operator="in" result="rimc"/>
  <feMerge><feMergeNode in="lit"/><feMergeNode in="rimc"/></feMerge>
 </filter></defs></svg>
-<div class="mark">
- <div class="catwrap" id="catwrap" role="button" tabindex="0" aria-label="Tap the Pokko cat">
-  <svg class="cat" id="cat" viewBox="14 6 100 112">
+<div class="splash" id="splash"><svg class="cat" id="cat" viewBox="14 6 100 112">
    <path d="M24 52 L30 16 L54 36 H74 L98 16 L104 52 V90 Q104 110 84 110 H44 Q24 110 24 90 Z" fill="#D4FF3A" stroke="#D4FF3A" stroke-width="8" stroke-linejoin="round" filter="url(#gloss)"/>
    <path d="M34 26 L36 44 L48 36Z M94 26 L92 44 L80 36Z" fill="#FF3DA5" stroke="#FF3DA5" stroke-width="3" stroke-linejoin="round"/>
    <ellipse cx="38" cy="80" rx="7" ry="4.5" fill="#FF3DA5" opacity=".85"/><ellipse cx="90" cy="80" rx="7" ry="4.5" fill="#FF3DA5" opacity=".85"/>
@@ -107,19 +90,42 @@ background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 
     <path d="M37 66 L46 57 L55 66 M73 66 L82 57 L91 66" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M50 78 H78 Q76 96 64 96 Q52 96 50 78 Z" fill="#111"/><path d="M57 90 Q64 84 71 90 Q68 96 64 96 Q60 96 57 90Z" fill="#FF3DA5"/>
    </g>
-  </svg>
-  <div class="shadow"></div>
-  <div class="tap" aria-hidden="true"><span class="rip"></span><span class="dot"></span><span class="lbl">TAP</span></div>
- </div>
- <div class="wordbox"><svg class="word" viewBox="-15 -41 306 120" role="img" aria-label="pokko store">
+  </svg><svg class="word" viewBox="-15 -41 306 120" role="img" aria-label="pokko store">
   <g fill="none" stroke="#111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" filter="url(#gloss)"><g class="L" style="--i:0"><g transform="translate(0 0)"><path d="M0 2V64"/><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:1"><g transform="translate(63 0)"><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:2"><g transform="translate(126 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:3"><g transform="translate(181 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:4"><g transform="translate(236 0)"><circle cx="20" cy="20" r="20"/><path d="M3 4 L1 -22 L18 -6 M37 4 L39 -22 L22 -6"/></g></g></g>
- </svg><div class="store">STORE</div></div>
-</div>
-<div class="soon">MORE GAMES COMING SOON<i>.</i><i>.</i><i>.</i></div>
-<button class="gcard" id="game" aria-label="Play Cheese Panic">
- <div class="gcover"><span class="gtag">NEW <b>·</b> DAILY HEIST</span></div>
- <div class="gbody"><div><h3>Cheese Panic</h3><p>Sneak past the cat, haul the cheese home. New map every day.</p></div><span class="gplay">Play ▶</span></div>
-</button>
+ </svg><div class="bar"><i></i></div></div>
+
+<main class="store" id="store">
+ <div class="top">
+  <div class="brand"><img src="../favicon.svg" alt="">pokko<span>STORE</span></div>
+  <button class="me" id="me"><img src="../favicon.svg" alt="">My Pokko</button>
+ </div>
+
+ <h2 class="sec">FEATURED · NEW</h2>
+ <article class="feat">
+  <div class="cover" id="cover" role="button" aria-label="Play Cheese Panic"><span class="tag">DAILY HEIST</span></div>
+  <div class="row">
+   <div class="icon"></div>
+   <div><h3>Cheese Panic</h3><p>Stealth puzzle · Daily map</p></div>
+   <button class="play" id="play">Play</button>
+  </div>
+  <div class="stats">
+   <div><b>Free</b>price</div><div><b>~2 min</b>a heist</div><div><b>Daily</b>new map</div><div><b>🏆</b>ranking</div>
+  </div>
+  <div class="shots">
+   <img src="../games/cheese-panic/shot1.jpg" alt="Today's heist"><img src="../games/cheese-panic/shot2.jpg" alt="The map"><img src="../games/cheese-panic/shot3.jpg" alt="Cat vs mice">
+  </div>
+  <p class="desc"><b>Sneak past the cat, haul the food home.</b> A new map every day — and the same map for everyone, so you can compare with friends. Got the hang of it? Try the endless run: map after map until the cat gets you.</p>
+ </article>
+
+ <h2 class="sec">COMING SOON</h2>
+ <div class="soon">
+  <div class="ph"><div class="art" style="background:linear-gradient(135deg,#ffd6ec,#ff8fc8)">🧩</div><b>Blocks</b><small>PUZZLE</small></div>
+  <div class="ph"><div class="art" style="background:linear-gradient(135deg,#e6ffb0,#c6f23a)">🧪</div><b>Sort It</b><small>CHILL</small></div>
+  <div class="ph"><div class="art" style="background:linear-gradient(135deg,#e1dcff,#a99bff)">🍬</div><b>Pokko Match</b><small>MATCH-3</small></div>
+ </div>
+ <div class="foot">MORE GAMES DROPPING SOON</div>
+</main>
+
 <div class="sheet-bg" id="sbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-label="Adopt Pokko">
  <img src="../favicon.svg" alt="">
@@ -129,33 +135,24 @@ background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 
  <button class="no" id="no">Maybe later</button>
 </div>
 <script>
-const wrap=document.getElementById('catwrap'),cat=document.getElementById('cat'),eL=document.getElementById('eL'),eR=document.getElementById('eR');
-function look(cx,cy){const r=cat.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height*.55),d=Math.hypot(dx,dy)||1,m=Math.min(3.2,d/60);
- const t=`translate(${(dx/d*m).toFixed(2)}px,${(dy/d*m).toFixed(2)}px)`;eL.style.transform=eR.style.transform=t;}
-addEventListener('pointermove',e=>look(e.clientX,e.clientY));
-addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=cat.getBoundingClientRect();look(r.left+r.width/2+e.gamma*6,r.top+r.height/2+(e.beta-40)*6)});
-function blink(){cat.classList.add('blink');setTimeout(()=>cat.classList.remove('blink'),200);setTimeout(blink,2200+Math.random()*3200)}
-setTimeout(blink,2000);
-if(!matchMedia('(pointer:coarse)').matches)wrap.querySelector('.lbl').textContent='CLICK';
-function demo(){if(wrap.classList.contains('tapped'))return;wrap.classList.add('demo');setTimeout(()=>wrap.classList.remove('demo'),1950);setTimeout(demo,4200)}
-setTimeout(demo,2100);
-const cols=['#D4FF3A','#FF3DA5','#111','#D4FF3A','#FF3DA5'];
-wrap.addEventListener('click',()=>{wrap.classList.add('tapped');wrap.classList.remove('demo','boing');void wrap.offsetWidth;wrap.classList.add('boing');cat.classList.add('win');
- for(let i=0;i<12;i++){const d=document.createElement('i');d.className='boom';const a=i/12*Math.PI*2+Math.random()*.4,r=70+Math.random()*50;
-  d.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;background:${cols[i%5]};width:${9+Math.random()*9}px;height:${9+Math.random()*9}px`;wrap.appendChild(d);setTimeout(()=>d.remove(),750)}
- clearTimeout(wrap._t);wrap._t=setTimeout(()=>cat.classList.remove('win'),1300);if(navigator.vibrate)navigator.vibrate(15)});
-wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wrap.click()}});
 const tg=window.Telegram&&Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#F8F7F3');tg.setBackgroundColor('#F8F7F3');tg.BackButton.hide()}catch(e){}}
+const hap=t=>{try{tg&&tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
+try{if(location.hash.includes('tgWebAppData'))sessionStorage.setItem('pk_hash',location.hash)}catch(e){}
+// splash -> store (shorter if seen this session)
+let seen=false;try{seen=sessionStorage.getItem('pk_seen')==='1';sessionStorage.setItem('pk_seen','1')}catch(e){}
+const showStore=()=>{document.getElementById('splash').classList.add('gone');document.getElementById('store').classList.add('on');setTimeout(()=>document.getElementById('splash').remove(),600)};
+const img=new Image();img.src='../games/cheese-panic/cover.jpg';
+let ready=false,min=false;const go2=()=>{if(ready&&min)showStore()};
+img.onload=img.onerror=()=>{ready=true;go2()};setTimeout(()=>{min=true;go2()},seen?500:1800);setTimeout(()=>{ready=min=true;go2()},4000);
+// play
+function play(){hap('medium');location.href='game.html?g=cheese&v=6'}
+document.getElementById('play').onclick=play;document.getElementById('cover').onclick=play;
+// adopt
 let adopted=false;try{adopted=!!localStorage.getItem('pokko')}catch(e){}
 try{if(!adopted&&tg&&tg.CloudStorage&&tg.isVersionAtLeast('6.9'))tg.CloudStorage.getItem('pokko',(e,v)=>{if(v)adopted=true})}catch(e){}
-function go(){document.body.classList.add('leave');setTimeout(()=>location.href='pet.html?v=5',380)}
-const openSheet=()=>{if(adopted){document.querySelector('#sheet h2').textContent='Missed me? 😼';document.querySelector('#sheet p').innerHTML='Games are still cooking.<br>Wanna hang out with me meanwhile?';document.getElementById('yes').textContent="Yes, let's hang out 🐟";document.getElementById('no').textContent='Not now'}document.body.classList.add('open')},closeSheet=()=>document.body.classList.remove('open');
-wrap.addEventListener('click',()=>{try{tg&&tg.HapticFeedback.impactOccurred('medium')}catch(e){}clearTimeout(wrap._s);wrap._s=setTimeout(openSheet,650)});
-document.getElementById('yes').onclick=()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}go()};
-document.getElementById('no').onclick=closeSheet;document.getElementById('sbg').onclick=closeSheet;
-try{if(location.hash.includes('tgWebAppData'))sessionStorage.setItem('pk_hash',location.hash)}catch(e){}
-document.getElementById('game').onclick=()=>{try{tg&&tg.HapticFeedback.impactOccurred('medium')}catch(e){}
- let h='';try{h=sessionStorage.getItem('pk_hash')||location.hash||''}catch(e){}
- location.href='https://cheese-panic.lostirsan.workers.dev/?src=pokko'+(h.includes('tgWebAppData')?h:'')};
+const body=document.body;
+document.getElementById('me').onclick=()=>{hap();if(adopted){document.querySelector('#sheet h2').textContent='Missed me? 😼';document.querySelector('#sheet p').innerHTML='Wanna hang out with me for a bit?';document.getElementById('yes').textContent="Yes, let's hang out 🐟";document.getElementById('no').textContent='Not now'}body.classList.add('open')};
+const close=()=>body.classList.remove('open');document.getElementById('no').onclick=close;document.getElementById('sbg').onclick=close;
+document.getElementById('yes').onclick=()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}location.href='pet.html?v=6'};
 </script></body></html>
