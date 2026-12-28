@@ -3,11 +3,13 @@
 <title>Pokko</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20100%20112%22%3E%3Cpath%20d%3D%22M24%2052%20L30%2016%20L54%2036%20H74%20L98%2016%20L104%2052%20V90%20Q104%20110%2084%20110%20H44%20Q24%20110%2024%2090%20Z%22%20fill%3D%22%23D4FF3A%22%20stroke%3D%22%23D4FF3A%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2026%20L36%2044%20L48%2036Z%20M94%2026%20L92%2044%20L80%2036Z%22%20fill%3D%22%23FF3DA5%22/%3E%3Cpath%20d%3D%22M34%2063%20A12%2012%200%200%200%2058%2063%20Z%22%20fill%3D%22%23111%22/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2262%22%20r%3D%2212%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M50%2084%20Q57%2093%2064%2084%20Q71%2093%2078%2084%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
+:root{--sa-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
+
 :root{--bg:#F8F7F3;--ink:#111;--lime:#D4FF3A;--pink:#FF3DA5;--muted:#77756f;--card:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;transition:background .8s,color .8s}
 body.night{--bg:#16142a;--ink:#f3f1ff;--muted:#9a96bd;--card:#24213f}
-.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:calc(14px + var(--sa-top)) 18px calc(16px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .chip{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;box-shadow:0 1px 0 rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05)}
 .xp{width:64px;height:6px;border-radius:9px;background:rgba(127,127,127,.2);overflow:hidden} .xp i{display:block;height:100%;background:var(--pink);border-radius:9px;transition:width .5s}
@@ -87,6 +89,9 @@ background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 
 </div>
 <div class="toast" id="toast"></div>
 <script>
+try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData){const W=Telegram.WebApp;W.ready();W.expand();
+if(['ios','android','android_x'].includes(W.platform)&&W.isVersionAtLeast&&W.isVersionAtLeast('8.0')&&!W.isFullscreen){W.requestFullscreen()}}}catch(e){}
+
 const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined?Telegram.WebApp:null;
 const $=id=>document.getElementById(id), wrap=$('catwrap'), cat=$('cat');
 const clamp=v=>Math.max(0,Math.min(100,v));
