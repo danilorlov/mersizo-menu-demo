@@ -23,7 +23,7 @@ const inTg=!!(tg&&tg.initData);
 const id=new URLSearchParams(location.search).get('g')||'cheese';
 const g=GAMES[id]||GAMES.cheese;
 document.title=g.name+' · Pokko';
-const home=()=>{try{tg&&tg.HapticFeedback.impactOccurred('light')}catch(e){}location.href='./?v=6'};
+const home=()=>{try{tg&&tg.HapticFeedback.impactOccurred('light')}catch(e){}location.href='./?v=8'};
 if(inTg){try{tg.ready();tg.expand();tg.BackButton.show();tg.BackButton.onClick(home);tg.setHeaderColor('#efe3c8');tg.setBackgroundColor('#efe3c8')}catch(e){}}
 else document.getElementById('home').classList.add('show');
 document.getElementById('home').onclick=home;

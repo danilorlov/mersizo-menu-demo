@@ -1,66 +1,73 @@
-<!DOCTYPE html><html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Pokko Store</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20100%20112%22%3E%3Cpath%20d%3D%22M24%2052%20L30%2016%20L54%2036%20H74%20L98%2016%20L104%2052%20V90%20Q104%20110%2084%20110%20H44%20Q24%20110%2024%2090%20Z%22%20fill%3D%22%23D4FF3A%22%20stroke%3D%22%23D4FF3A%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M34%2026%20L36%2044%20L48%2036Z%20M94%2026%20L92%2044%20L80%2036Z%22%20fill%3D%22%23FF3DA5%22/%3E%3Cpath%20d%3D%22M34%2063%20A12%2012%200%200%200%2058%2063%20Z%22%20fill%3D%22%23111%22/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2262%22%20r%3D%2212%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M50%2084%20Q57%2093%2064%2084%20Q71%2093%2078%2084%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Pokko Store</title><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
-:root{--bg:#F8F7F3;--ink:#111;--muted:#77746c;--lime:#D4FF3A;--pink:#FF3DA5;--card:#fff}
+:root{--bg:#F8F7F3;--ink:#111;--mut:#6F6B62;--lime:#D4FF3A;--pink:#FF3DA5;--card:#fff;--line:#F1EFE8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{overflow-x:hidden}
-/* splash */
-.splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease,transform .5s ease}
+a{color:inherit;text-decoration:none} button{font-family:inherit;color:inherit;cursor:pointer}
+.splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s,transform .45s}
 .splash.gone{opacity:0;transform:scale(1.04);pointer-events:none}
-.splash .cat{width:min(34vw,170px);overflow:visible;animation:drop .9s cubic-bezier(.3,1.4,.5,1) both}
-.splash .word{width:min(52vw,260px);margin-top:18px;overflow:visible}
+.splash .cat{width:min(34vw,160px);overflow:visible;animation:drop .9s cubic-bezier(.3,1.4,.5,1) both}
+.splash .word{width:min(52vw,250px);margin-top:16px;overflow:visible}
 .L{transform-box:fill-box;transform-origin:50% 100%;animation:pop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.45s + var(--i)*.08s)}
-.bar{margin-top:34px;width:120px;height:4px;border-radius:9px;background:rgba(0,0,0,.08);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:9px;animation:load 1.5s cubic-bezier(.6,0,.3,1) .2s forwards}
 .face-win{display:none}
+.lbar{margin-top:30px;width:120px;height:4px;border-radius:9px;background:#E6E3DA;overflow:hidden} .lbar i{display:block;height:100%;width:0;background:#111;animation:load 1.4s cubic-bezier(.6,0,.3,1) .15s forwards}
 @keyframes drop{0%{transform:translateY(-50vh);opacity:0}60%{transform:translateY(0) scale(1.1,.88);opacity:1}80%{transform:scale(.96,1.05)}100%{transform:none}}
 @keyframes pop{0%{transform:translateY(30px) scale(.2);opacity:0}100%{transform:none;opacity:1}}
 @keyframes load{to{width:100%}}
-/* store */
-.store{max-width:520px;margin:0 auto;padding:14px 16px calc(28px + env(safe-area-inset-bottom));opacity:0;transform:translateY(14px);transition:.5s ease .05s}
-.store.on{opacity:1;transform:none}
+.app{max-width:520px;margin:0 auto;padding:14px 16px calc(100px + env(safe-area-inset-bottom))}
+.view{display:none;flex-direction:column;gap:18px;animation:vin .3s ease} .view.on{display:flex}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .top{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:8px;font:900 22px/1 "Arial Black",Inter,sans-serif;letter-spacing:-1px}
-.brand img{width:34px;height:34px}
-.brand span{font:800 10px Inter,sans-serif;letter-spacing:.24em;background:var(--lime);padding:5px 8px;border-radius:999px;margin-left:2px}
-.me{border:0;background:var(--card);border-radius:999px;padding:6px 12px 6px 6px;display:flex;align-items:center;gap:7px;font:700 13px Inter,sans-serif;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.07);cursor:pointer}
-.me img{width:26px;height:26px}
-h2.sec{font-size:12px;letter-spacing:.22em;color:var(--muted);font-weight:700;margin:22px 2px 10px}
-.feat{background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(60,40,0,.12)}
-.cover{position:relative;aspect-ratio:1200/660;background:#f1e3c4 url(../games/cheese-panic/cover.jpg) center/cover;cursor:pointer;overflow:hidden}
+.brand{display:flex;align-items:center;gap:8px;font:900 23px/1 Inter,sans-serif;letter-spacing:-1px} .brand img{width:34px;height:34px}
+.pill{font:800 10px Inter,sans-serif;letter-spacing:.22em;background:var(--lime);padding:5px 8px;border-radius:999px}
+.ibtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:2px solid #fff}
+.av{border-radius:50%;background:#111;color:var(--lime);display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none} .av img{width:100%;height:100%;object-fit:cover;display:block}
+.chips{display:flex;gap:8px} .chip{display:flex;align-items:center;gap:5px;background:var(--card);border-radius:999px;padding:8px 11px;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.hello small{display:block;font-size:13px;color:var(--mut);font-weight:600} .hello b{font-size:22px;letter-spacing:-.4px}
+.dark{background:#111;color:#fff;border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.kick{font-size:11px;letter-spacing:.2em;color:var(--lime);font-weight:800}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px;background:var(--lime);color:#111;display:inline-grid;place-items:center}
+.btn.ink{background:#111;color:var(--lime)} .btn.soft{background:#F1EFE8;color:#111}
+.btn.big{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:18px;height:54px;font-size:17px;font-weight:900;box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3),0 8px 18px rgba(150,190,0,.3)}
+h2.sec{margin:0 2px;font-size:12px;letter-spacing:.2em;color:var(--mut);font-weight:700}
+.card{background:var(--card);border-radius:24px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.feat{overflow:hidden;box-shadow:0 14px 34px rgba(60,40,0,.12);border-radius:26px;background:#fff;display:block}
+.cover{position:relative;aspect-ratio:1200/660;background:#f1e3c4 url(../games/cheese-panic/cover.jpg) center/cover;overflow:hidden}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5s ease-in-out 1.2s infinite}
 @keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
 .tag{position:absolute;right:12px;top:12px;background:#111;color:var(--lime);font-weight:800;font-size:10.5px;letter-spacing:.18em;padding:6px 10px;border-radius:999px}
-.row{display:flex;align-items:center;gap:12px;padding:14px 14px 12px}
-.icon{width:62px;height:62px;border-radius:16px;background:url(../games/cheese-panic/icon.jpg) center/cover;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.row h3{margin:0;font-size:19px;letter-spacing:-.3px} .row p{margin:2px 0 0;font-size:13px;color:var(--muted)}
-.play{margin-left:auto;border:0;cursor:pointer;flex:none;padding:12px 20px;border-radius:999px;font:800 15px Inter,sans-serif;color:#111;
-background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3),0 6px 14px rgba(150,190,0,.3)}
-.play:active,.cover:active{transform:scale(.97)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #eee;margin:0 14px;padding:11px 0 12px;text-align:center}
-.stats div{font-size:10.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase} .stats b{display:block;font-size:15px;color:var(--ink);letter-spacing:0;text-transform:none;margin-bottom:2px}
-.stats div+div{border-left:1px solid #eee}
-.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 14px 14px;scroll-snap-type:x mandatory;scrollbar-width:none} .shots::-webkit-scrollbar{display:none}
-.shots img{height:220px;border-radius:16px;scroll-snap-align:start;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.desc{padding:0 16px 18px;font-size:14px;line-height:1.5;color:#3c3a35} .desc b{color:var(--ink)}
-.soon{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ph{background:var(--card);border-radius:20px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.05);text-align:center}
-.ph .art{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:28px;filter:saturate(.9);position:relative;overflow:hidden}
-.ph .art::after{content:"🔒";position:absolute;right:6px;bottom:4px;font-size:14px}
-.ph b{display:block;font-size:12.5px;margin-top:8px} .ph small{font-size:10px;letter-spacing:.16em;color:var(--muted)}
-.foot{margin-top:22px;text-align:center;font-size:11px;letter-spacing:.24em;color:var(--muted)}
-/* adopt sheet */
-.sheet-bg{position:fixed;inset:0;background:rgba(17,17,17,.28);opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}
-.sheet{position:fixed;left:50%;bottom:0;width:min(100%,460px);transform:translate(-50%,110%);background:#fff;border-radius:28px 28px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));z-index:61;transition:transform .5s cubic-bezier(.3,1.25,.5,1);text-align:center}
-.open .sheet{transform:translate(-50%,0)} .open .sheet-bg{opacity:1;pointer-events:auto}
-.sheet img{width:74px;margin-top:-62px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
-.sheet h2{margin:10px 0 8px;font-size:22px} .sheet p{margin:0 0 20px;color:#5f5d57;font-size:15px;line-height:1.45}
-.yes{width:100%;border:0;border-radius:18px;padding:16px;font:800 16px Inter,sans-serif;color:#111;cursor:pointer;background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(90,120,0,.3)}
-.no{margin-top:10px;width:100%;border:0;background:none;padding:12px;font:600 14px Inter,sans-serif;color:#8a877f;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bar i{width:100%}}
+.grow{display:flex;align-items:center;gap:12px;padding:14px} .gicon{width:56px;height:56px;border-radius:15px;background:url(../games/cheese-panic/icon.jpg) center/cover;flex:none}
+.grow h3{margin:0;font-size:18px;letter-spacing:-.3px} .grow p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.soons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.soon{background:#fff;border-radius:20px;padding:8px 8px 10px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.soon .art{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden} .soon svg{display:block}
+.sbadge{position:absolute;left:6px;top:6px;background:#111;color:var(--lime);font-size:9px;font-weight:800;letter-spacing:.14em;padding:4px 6px;border-radius:999px}
+.soon b{display:block;font-size:13px;margin-top:8px} .soon small{font-size:10px;letter-spacing:.14em;color:var(--mut)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid #ECEAE3;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+.tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#8E8B83;padding:4px 0} .tab.on{color:#111}
+.tabbar.hide{display:none}
+.pcard{padding:18px;display:flex;flex-direction:column;gap:14px}
+.prow{display:flex;align-items:center;gap:14px} .prow .nm{font-size:20px;font-weight:800;letter-spacing:-.3px} .prow .un{font-size:13px;color:var(--mut)}
+.lvl{display:inline-block;margin-top:6px;background:#111;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 9px;border-radius:999px}
+.xpl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut)} .xpb{height:10px;border-radius:9px;background:#EFEDE6;margin-top:6px;overflow:hidden} .xpb i{display:block;height:100%;background:#A6D400;border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} .stat{background:#fff;border-radius:18px;padding:12px 6px;text-align:center} .stat b{display:block;font-size:18px} .stat small{font-size:10.5px;color:var(--mut);font-weight:600}
+.pet{display:flex;align-items:center;gap:14px;padding:14px} .petpic{width:76px;height:76px;border-radius:20px;background:#F2FFD0;display:grid;place-items:center;flex:none} .petpic img{width:58px;height:58px}
+.need{display:flex;gap:6px;align-items:center} .need span{font-size:10px;font-weight:700;color:var(--mut);width:46px} .need div{flex:1;height:7px;border-radius:9px;background:#EFEDE6;overflow:hidden} .need i{display:block;height:100%;border-radius:9px}
+.empty{padding:26px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px} .empty img{width:84px;height:84px} .empty h3{margin:0;font-size:19px} .empty p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+.rrow{display:flex;align-items:center;gap:12px;padding:12px 14px} .rrow .n{width:22px;font-weight:800;color:var(--mut);text-align:center}
+.notif{display:flex;align-items:center;gap:12px;padding:12px} .notif .t{flex:1;font-size:14px;line-height:1.35} .notif small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.nic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.back{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 14px 0 8px;border-radius:999px;background:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.06);border:0;align-self:flex-start}
+.shots{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory} .shots::-webkit-scrollbar{display:none} .shots img{height:210px;border-radius:16px;flex:none;scroll-snap-align:start}
+.gstats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:12px;text-align:center} .gstats b{display:block;font-size:15px} .gstats small{font-size:10.5px;color:var(--mut);font-weight:600}
+.link{display:flex;gap:8px} .link input{flex:1;min-width:0;height:48px;border:0;border-radius:14px;background:#F3F1EA;padding:0 14px;font:600 14px Inter,sans-serif;color:#111}
+.toast{position:fixed;left:50%;top:16%;transform:translate(-50%,-8px);background:#111;color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:60} .toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lbar i{width:100%}}
 </style></head><body><svg width="0" height="0" style="position:absolute"><defs>
 <filter id="gloss" x="-25%" y="-25%" width="150%" height="170%" color-interpolation-filters="sRGB">
  <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>
@@ -92,67 +99,140 @@ background:linear-gradient(180deg,#F0FF9A,#D4FF3A 45%,#BFEA26);box-shadow:inset 
    </g>
   </svg><svg class="word" viewBox="-15 -41 306 120" role="img" aria-label="pokko store">
   <g fill="none" stroke="#111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" filter="url(#gloss)"><g class="L" style="--i:0"><g transform="translate(0 0)"><path d="M0 2V64"/><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:1"><g transform="translate(63 0)"><circle cx="20" cy="20" r="20"/></g></g><g class="L" style="--i:2"><g transform="translate(126 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:3"><g transform="translate(181 0)"><path d="M0 -26V40 M30 2 L6 24 M12 18 L32 40"/></g></g><g class="L" style="--i:4"><g transform="translate(236 0)"><circle cx="20" cy="20" r="20"/><path d="M3 4 L1 -22 L18 -6 M37 4 L39 -22 L22 -6"/></g></g></g>
- </svg><div class="bar"><i></i></div></div>
+ </svg><div class="lbar"><i></i></div></div>
+<div class="app">
 
-<main class="store" id="store">
- <div class="top">
-  <div class="brand"><img src="../favicon.svg" alt="">pokko<span>STORE</span></div>
-  <button class="me" id="me"><img src="../favicon.svg" alt="">My Pokko</button>
- </div>
-
+<section class="view on" id="v-store">
+ <div class="top"><div class="brand"><img src="../favicon.svg" alt="">pokko <span class="pill">STORE</span></div>
+  <div style="display:flex;gap:8px"><button class="ibtn" data-go="activity" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="dot" id="ndot"></span></button>
+  <button class="ibtn" data-go="me" aria-label="My profile" style="padding:0;overflow:hidden"><span class="av js-av" style="width:44px;height:44px;font-size:15px"></span></button></div></div>
+ <div class="top"><div class="hello"><small id="greet">Hello,</small><b class="js-first">Player</b></div>
+  <div class="chips"><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FF3DA5" aria-hidden="true"><path d="M12 2.5c1.2 4.3 5.5 5.6 5.5 10.6a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.2-4.9 0 2.1 1 3.3 2.2 3.3 0-3.2-1-5.4 1.1-9z"/></svg><span class="js-streak">1</span>&nbsp;day</span><span class="chip">Lv <span class="js-lvl">1</span></span></div></div>
+ <div class="dark"><div style="display:flex;justify-content:space-between;gap:10px"><div><div class="kick">DAILY HEIST · NEW MAP TODAY</div><div style="font-size:20px;font-weight:800;margin-top:6px">Today's heist is live</div><div style="font-size:13px;color:#B9B6AE;margin-top:3px">Same map for everyone. Beat your friends.</div></div>
+  <div class="gicon" style="width:56px;height:56px;border-radius:16px"></div></div>
+  <div style="display:flex;justify-content:flex-end"><button class="btn" data-play>Play</button></div></div>
  <h2 class="sec">FEATURED · NEW</h2>
- <article class="feat">
-  <div class="cover" id="cover" role="button" aria-label="Play Cheese Panic"><span class="tag">DAILY HEIST</span></div>
-  <div class="row">
-   <div class="icon"></div>
-   <div><h3>Cheese Panic</h3><p>Stealth puzzle · Daily map</p></div>
-   <button class="play" id="play">Play</button>
-  </div>
-  <div class="stats">
-   <div><b>Free</b>price</div><div><b>~2 min</b>a heist</div><div><b>Daily</b>new map</div><div><b>🏆</b>ranking</div>
-  </div>
-  <div class="shots">
-   <img src="../games/cheese-panic/shot1.jpg" alt="Today's heist"><img src="../games/cheese-panic/shot2.jpg" alt="The map"><img src="../games/cheese-panic/shot3.jpg" alt="Cat vs mice">
-  </div>
-  <p class="desc"><b>Sneak past the cat, haul the food home.</b> A new map every day — and the same map for everyone, so you can compare with friends. Got the hang of it? Try the endless run: map after map until the cat gets you.</p>
- </article>
-
+ <a class="feat" href="#" data-go="game"><div class="cover"><span class="tag">DAILY HEIST</span></div>
+  <div class="grow"><div class="gicon"></div><div style="flex:1;min-width:0"><h3>Cheese Panic</h3><p>Stealth puzzle · new map every day</p></div><span class="btn">Play</span></div></a>
  <h2 class="sec">COMING SOON</h2>
- <div class="soon">
-  <div class="ph"><div class="art" style="background:linear-gradient(135deg,#ffd6ec,#ff8fc8)">🧩</div><b>Blocks</b><small>PUZZLE</small></div>
-  <div class="ph"><div class="art" style="background:linear-gradient(135deg,#e6ffb0,#c6f23a)">🧪</div><b>Sort It</b><small>CHILL</small></div>
-  <div class="ph"><div class="art" style="background:linear-gradient(135deg,#e1dcff,#a99bff)">🍬</div><b>Pokko Match</b><small>MATCH-3</small></div>
- </div>
- <div class="foot">MORE GAMES DROPPING SOON</div>
-</main>
+ <div class="soons"><div class="soon"><div class="art"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect width="100" height="100" fill="#26285E"/><rect x="10.0" y="12.0" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="26.4" y="12.0" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="42.8" y="12.0" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="59.2" y="12.0" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="75.6" y="12.0" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="10.0" y="28.4" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="26.4" y="28.4" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="42.8" y="28.4" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="59.2" y="28.4" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="75.6" y="28.4" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="10.0" y="44.8" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="26.4" y="44.8" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="42.8" y="44.8" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="59.2" y="44.8" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="75.6" y="44.8" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="10.0" y="61.2" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="26.4" y="61.2" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="42.8" y="61.2" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="59.2" y="61.2" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="75.6" y="61.2" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="10.0" y="77.6" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="26.4" y="77.6" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="42.8" y="77.6" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="59.2" y="77.6" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="75.6" y="77.6" width="14" height="14" rx="3" fill="#fff" opacity=".06"/><rect x="10.0" y="61.199999999999996" width="14.4" height="14.4" rx="3.6" fill="#FF3DA5"/><rect x="10.0" y="71.6" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="12.2" y="63.199999999999996" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="10.0" y="77.6" width="14.4" height="14.4" rx="3.6" fill="#FF3DA5"/><rect x="10.0" y="88.0" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="12.2" y="79.6" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="26.4" y="77.6" width="14.4" height="14.4" rx="3.6" fill="#FF3DA5"/><rect x="26.4" y="88.0" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="28.599999999999998" y="79.6" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="42.8" y="77.6" width="14.4" height="14.4" rx="3.6" fill="#FF3DA5"/><rect x="42.8" y="88.0" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="45.0" y="79.6" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="59.199999999999996" y="44.8" width="14.4" height="14.4" rx="3.6" fill="#D4FF3A"/><rect x="59.199999999999996" y="55.2" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="61.4" y="46.8" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="75.6" y="44.8" width="14.4" height="14.4" rx="3.6" fill="#D4FF3A"/><rect x="75.6" y="55.2" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="77.8" y="46.8" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="75.6" y="61.199999999999996" width="14.4" height="14.4" rx="3.6" fill="#D4FF3A"/><rect x="75.6" y="71.6" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="77.8" y="63.199999999999996" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="59.199999999999996" y="61.199999999999996" width="14.4" height="14.4" rx="3.6" fill="#D4FF3A"/><rect x="59.199999999999996" y="71.6" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="61.4" y="63.199999999999996" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="26.4" y="28.4" width="14.4" height="14.4" rx="3.6" fill="#5CD3FF"/><rect x="26.4" y="38.8" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="28.599999999999998" y="30.4" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="42.8" y="28.4" width="14.4" height="14.4" rx="3.6" fill="#5CD3FF"/><rect x="42.8" y="38.8" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="45.0" y="30.4" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="59.199999999999996" y="28.4" width="14.4" height="14.4" rx="3.6" fill="#5CD3FF"/><rect x="59.199999999999996" y="38.8" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="61.4" y="30.4" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="42.8" y="12.0" width="14.4" height="14.4" rx="3.6" fill="#5CD3FF"/><rect x="42.8" y="22.4" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="45.0" y="14.0" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="59.199999999999996" y="77.6" width="14.4" height="14.4" rx="3.6" fill="#FFB547"/><rect x="59.199999999999996" y="88.0" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="61.4" y="79.6" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/><rect x="75.6" y="77.6" width="14.4" height="14.4" rx="3.6" fill="#FFB547"/><rect x="75.6" y="88.0" width="14.4" height="4.0" rx="2" fill="#000" opacity=".18"/><rect x="77.8" y="79.6" width="10.0" height="3.6" rx="1.8" fill="#fff" opacity=".55"/></svg><span class="sbadge">SOON</span></div><b>Blocks</b><small>PUZZLE</small></div><div class="soon"><div class="art"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect width="100" height="100" fill="#FFE1F0"/><clipPath id="c17"><rect x="17" y="18" width="18" height="68" rx="9"/></clipPath><g clip-path="url(#c17)"><rect x="17" y="18" width="18" height="68" fill="#fff" opacity=".55"/><rect x="17" y="70" width="18" height="14.2" fill="#8B7BFF"/><rect x="17" y="56" width="18" height="14.2" fill="#FF3DA5"/><rect x="17" y="42" width="18" height="14.2" fill="#D4FF3A"/></g><rect x="17" y="18" width="18" height="68" rx="9" fill="none" stroke="#111" stroke-width="2.4"/><rect x="21" y="24" width="3" height="52" rx="1.5" fill="#fff" opacity=".7"/><rect x="15" y="15" width="22" height="5" rx="2.5" fill="#111"/><clipPath id="c41"><rect x="41" y="18" width="18" height="68" rx="9"/></clipPath><g clip-path="url(#c41)"><rect x="41" y="18" width="18" height="68" fill="#fff" opacity=".55"/><rect x="41" y="70" width="18" height="14.2" fill="#FF3DA5"/><rect x="41" y="56" width="18" height="14.2" fill="#FFB547"/><rect x="41" y="42" width="18" height="14.2" fill="#8B7BFF"/><rect x="41" y="28" width="18" height="14.2" fill="#D4FF3A"/></g><rect x="41" y="18" width="18" height="68" rx="9" fill="none" stroke="#111" stroke-width="2.4"/><rect x="45" y="24" width="3" height="52" rx="1.5" fill="#fff" opacity=".7"/><rect x="39" y="15" width="22" height="5" rx="2.5" fill="#111"/><clipPath id="c65"><rect x="65" y="18" width="18" height="68" rx="9"/></clipPath><g clip-path="url(#c65)"><rect x="65" y="18" width="18" height="68" fill="#fff" opacity=".55"/><rect x="65" y="70" width="18" height="14.2" fill="#D4FF3A"/><rect x="65" y="56" width="18" height="14.2" fill="#8B7BFF"/></g><rect x="65" y="18" width="18" height="68" rx="9" fill="none" stroke="#111" stroke-width="2.4"/><rect x="69" y="24" width="3" height="52" rx="1.5" fill="#fff" opacity=".7"/><rect x="63" y="15" width="22" height="5" rx="2.5" fill="#111"/></svg><span class="sbadge">SOON</span></div><b>Sort It</b><small>CHILL</small></div><div class="soon"><div class="art"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect width="100" height="100" fill="#E4DEFF"/><rect x="9" y="9" width="26" height="26" rx="7" fill="#fff" opacity=".55"/><circle cx="22" cy="22" r="10" fill="#FF3DA5"/><ellipse cx="19" cy="18" rx="4" ry="2.4" fill="#fff" opacity=".6"/><rect x="37" y="9" width="26" height="26" rx="7" fill="#fff" opacity=".55"/><path d="M50 11 L61 22 L50 33 L39 22Z" fill="#5CD3FF" stroke-linejoin="round"/><ellipse cx="47" cy="18" rx="4" ry="2.4" fill="#fff" opacity=".6"/><rect x="65" y="9" width="26" height="26" rx="7" fill="#fff" opacity=".55"/><rect x="68.5" y="12.5" width="19" height="19" rx="5" fill="#FFB547"/><ellipse cx="75" cy="18" rx="4" ry="2.4" fill="#fff" opacity=".6"/><rect x="9" y="37" width="26" height="26" rx="7" fill="#fff" opacity=".55"/><path d="M22 60 C8 51 13 38 22 45 C31 38 36 51 22 60Z" fill="#8B5CF6"/><ellipse cx="19" cy="46" rx="4" ry="2.4" fill="#fff" opacity=".6"/><rect x="37" y="37" width="26" height="26" rx="7" fill="#fff" opacity=".55"/><path d="M40 48 L41.5 39 L46.5 43.5 H53.5 L58.5 39 L60 48 V55 Q60 60 55 60 H45 Q40 60 40 55Z" fill="#D4FF3A"/><circle cx="46" cy="51" r="1.8" fill="#111"/><circle cx="54" cy="51" r="1.8" fill="#111"/><ellipse cx="47" cy="46" rx="4" ry="2.4" fill="#fff" opacity=".6"/><rect x="65" y="37" width="26" height="26" rx="7" fill="#fff" opacity=".55"/><circle cx="78" cy="50" r="10" fill="#FF3DA5"/><ellipse cx="75" cy="46" rx="4" ry="2.4" fill="#fff" opacity=".6"/><rect x="9" y="65" width="26" height="26" rx="7" fill="#fff" opacity=".55"/><rect x="12.5" y="68.5" width="19" height="19" rx="5" fill="#FFB547"/><ellipse cx="19" cy="74" rx="4" ry="2.4" fill="#fff" opacity=".6"/><rect x="37" y="65" width="26" height="26" rx="7" fill="#fff" opacity=".55"/><circle cx="50" cy="78" r="10" fill="#FF3DA5"/><ellipse cx="47" cy="74" rx="4" ry="2.4" fill="#fff" opacity=".6"/><rect x="65" y="65" width="26" height="26" rx="7" fill="#fff" opacity=".55"/><path d="M78 67 L89 78 L78 89 L67 78Z" fill="#5CD3FF" stroke-linejoin="round"/><ellipse cx="75" cy="74" rx="4" ry="2.4" fill="#fff" opacity=".6"/><rect x="64" y="36" width="28" height="28" rx="8" fill="none" stroke="#111" stroke-width="2.2"/></svg><span class="sbadge">SOON</span></div><b>Pokko Match</b><small>MATCH-3</small></div></div>
+</section>
 
-<div class="sheet-bg" id="sbg"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="Adopt Pokko">
- <img src="../favicon.svg" alt="">
- <h2>Psst… wanna adopt me?</h2>
- <p>I'm busy building games for you.<br>Look after me meanwhile — feed me, play with me, don't forget me 😼</p>
- <button class="yes" id="yes">Yes, I'll take care of you 💚</button>
- <button class="no" id="no">Maybe later</button>
+<section class="view" id="v-game">
+ <button class="back" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Store</button>
+ <div class="feat" style="display:block"><div class="cover" data-play role="button" aria-label="Play Cheese Panic"><span class="tag">DAILY HEIST</span></div>
+  <div style="padding:16px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:12px;align-items:center"><div class="gicon" style="width:68px;height:68px;border-radius:18px"></div><div><h1 style="margin:0;font-size:22px;letter-spacing:-.5px">Cheese Panic</h1><div style="font-size:13px;color:var(--mut)">Stealth puzzle · Pokko partner game</div></div></div>
+  <div class="gstats"><div><b>Free</b><small>to play</small></div><div style="border-left:1px solid var(--line)"><b>~2 min</b><small>a heist</small></div><div style="border-left:1px solid var(--line)"><b>Daily</b><small>new map</small></div></div></div></div>
+ <button class="btn big" data-play><svg width="16" height="16" viewBox="0 0 24 24" fill="#111" aria-hidden="true" style="margin-right:6px;vertical-align:-2px"><path d="M7 4.5v15l12-7.5z"/></svg>Play now</button>
+ <button class="btn soft" style="height:48px;border-radius:16px" data-share="game">Challenge a friend</button>
+ <h2 class="sec">SCREENSHOTS</h2>
+ <div class="shots"><img src="../games/cheese-panic/shot1.jpg" alt="Heist start screen"><img src="../games/cheese-panic/shot2.jpg" alt="Today's map"><img src="../games/cheese-panic/shot3.jpg" alt="The cat and the mice"></div>
+ <h2 class="sec">ABOUT</h2>
+ <p style="margin:0 2px;font-size:14px;line-height:1.5;color:#3C3A35"><b style="color:#111">Sneak past the cat, haul the food home.</b> A new map every day — the same map for everyone, so you can compare with friends. Got the hang of it? Try the endless run: map after map until the cat gets you.</p>
+</section>
+
+<section class="view" id="v-friends">
+ <div class="top"><h1 style="margin:0;font-size:24px;font-weight:900;letter-spacing:-.6px">Friends</h1><button class="btn ink" data-go="invite">+ Add</button></div>
+ <div class="card empty"><img src="../favicon.svg" alt=""><h3>Your crew is empty</h3><p>Invite friends to Pokko — you'll see who's playing right now and challenge them to the daily heist.</p><button class="btn" data-go="invite">Invite friends</button></div>
+</section>
+
+<section class="view" id="v-ranking">
+ <div class="top"><h1 style="margin:0;font-size:24px;font-weight:900;letter-spacing:-.6px">Ranking</h1><span style="font-size:12px;font-weight:700;color:var(--mut)">Cheese Panic · today</span></div>
+ <div class="card"><div class="rrow"><span class="n">1</span><span class="av js-av" style="width:44px;height:44px;font-size:14px"></span><div style="flex:1"><b class="js-first">You</b><div style="font-size:12px;color:var(--mut)">Lv <span class="js-lvl">1</span></div></div><span style="font-size:13px;font-weight:700;color:var(--mut)">you</span></div></div>
+ <div class="card empty"><h3>Rankings get fun with friends</h3><p>Once your friends play, the daily leaderboard shows up here.</p><button class="btn ink" data-go="invite">Invite friends</button></div>
+</section>
+
+<section class="view" id="v-me">
+ <div class="top"><h1 style="margin:0;font-size:24px;font-weight:900;letter-spacing:-.6px">Me</h1></div>
+ <div class="card pcard"><div class="prow"><span class="av js-av" style="width:72px;height:72px;font-size:24px;box-shadow:0 0 0 4px var(--lime)"></span><div style="flex:1;min-width:0"><div class="nm js-full">Player</div><div class="un js-user"></div><span class="lvl">LV <span class="js-lvl">1</span> · <span class="js-title">ROOKIE THIEF</span></span></div></div>
+  <div><div class="xpl"><span>XP to next level</span><span class="js-xptxt">0 / 20</span></div><div class="xpb"><i class="js-xpbar" style="width:0"></i></div></div>
+  <button class="btn ink" style="height:46px;border-radius:14px" data-go="invite">Share my profile</button></div>
+ <div class="stats"><div class="stat"><b class="js-plays">0</b><small>games</small></div><div class="stat"><b class="js-streak" style="color:#E5208A">1</b><small>day streak</small></div><div class="stat"><b class="js-lvl">1</b><small>level</small></div><div class="stat"><b>0</b><small>friends</small></div></div>
+ <a class="card pet" href="pet.html?v=8"><div class="petpic"><img src="../favicon.svg" alt="Pokko"></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+  <div style="display:flex;justify-content:space-between"><b style="font-size:16px">My Pokko</b><span style="font-size:12px;color:var(--mut);font-weight:700" id="petmood">tap to adopt</span></div>
+  <div class="need"><span>FOOD</span><div><i id="pf" style="width:0;background:#A6D400"></i></div></div><div class="need"><span>FUN</span><div><i id="pu" style="width:0;background:#FF3DA5"></i></div></div><div class="need"><span>ENERGY</span><div><i id="pe" style="width:0;background:#8B7BFF"></i></div></div></div></a>
+ <h2 class="sec">RECENT GAMES</h2>
+ <div class="card" id="recent"></div>
+</section>
+
+<section class="view" id="v-activity">
+ <button class="back" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+ <h1 style="margin:0;font-size:24px;font-weight:900;letter-spacing:-.6px">Activity</h1>
+ <div id="notifs" style="display:flex;flex-direction:column;gap:10px"></div>
+</section>
+
+<section class="view" id="v-invite">
+ <button class="back" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+ <div style="background:var(--lime);border-radius:28px;padding:24px 20px;text-align:center"><div style="width:104px;height:104px;margin:0 auto;border-radius:50%;background:#111;display:grid;place-items:center"><img src="../favicon.svg" alt="" style="width:74px;height:74px"></div>
+  <h1 style="margin:14px 0 6px;font-size:28px;font-weight:900;letter-spacing:-1px;line-height:1.05">Bring your crew</h1><p style="margin:0;font-size:14px;color:#2F3A00;line-height:1.45">Play the daily heist together and see who's the best thief.</p></div>
+ <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><label for="reflink" style="font-size:12px;letter-spacing:.16em;color:var(--mut);font-weight:700">YOUR LINK</label>
+  <div class="link"><input id="reflink" readonly><button class="btn ink" style="border-radius:14px" id="copy">Copy</button></div>
+  <button class="btn big" style="background:#111;color:var(--lime);box-shadow:none" data-share="invite">Send to a Telegram chat</button></div>
+</section>
 </div>
+
+<nav class="tabbar" id="tabbar" aria-label="Main"><div class="in">
+ <button class="tab on" data-tab="store"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Store</button><button class="tab" data-tab="friends"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M21 20c0-2.6-1.5-4.8-3.7-5.7"/></svg>Friends</button><button class="tab" data-tab="ranking"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4.5v1A3.5 3.5 0 0 0 8 10.5"/><path d="M16 6h3.5v1a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 13v4"/><path d="M8 20h8"/></svg>Ranking</button><button class="tab" data-tab="me"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>Me</button>
+</div></nav>
+<div class="toast" id="toast"></div>
 <script>
-const tg=window.Telegram&&Telegram.WebApp;
-if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#F8F7F3');tg.setBackgroundColor('#F8F7F3');tg.BackButton.hide()}catch(e){}}
-const hap=t=>{try{tg&&tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
+const tg=window.Telegram&&Telegram.WebApp; const inTg=!!(tg&&tg.initData);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const hap=t=>{try{tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1700)};
+if(inTg){try{tg.ready();tg.expand();tg.setHeaderColor('#F8F7F3');tg.setBackgroundColor('#F8F7F3');tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
 try{if(location.hash.includes('tgWebAppData'))sessionStorage.setItem('pk_hash',location.hash)}catch(e){}
-// splash -> store (shorter if seen this session)
+// --- Telegram user ---
+const U=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||null;
+const first=U?U.first_name:'Player', full=U?[U.first_name,U.last_name].filter(Boolean).join(' '):'Player';
+const ini=(full.split(/\s+/).map(w=>w[0]).join('').slice(0,2)||'P').toUpperCase();
+$$('.js-first').forEach(e=>e.textContent=first); $$('.js-full').forEach(e=>e.textContent=full);
+$$('.js-user').forEach(e=>e.textContent=U&&U.username?'@'+U.username:'');
+$$('.js-av').forEach(e=>{e.textContent=ini;if(U&&U.photo_url){const i=new Image();i.alt='';i.onload=()=>{e.textContent='';e.appendChild(i)};i.src=U.photo_url}});
+const h=new Date().getHours(); $('#greet').textContent=(h<5?'Good night,':h<12?'Good morning,':h<18?'Good afternoon,':'Good evening,');
+// --- local progress (shared with pet) ---
+let P={};try{P=JSON.parse(localStorage.getItem('pokko')||'{}')}catch(e){}
+const plays=+(localStorage.getItem('pk_plays')||0); const recent=JSON.parse(localStorage.getItem('pk_recent')||'[]');
+function applyP(){const xp=P.xp||0,l=Math.floor(Math.sqrt(xp/20))+1,a=20*(l-1)**2,b=20*l**2;
+ $$('.js-lvl').forEach(e=>e.textContent=l); $$('.js-streak').forEach(e=>e.textContent=P.streak||1);
+ $$('.js-title').forEach(e=>e.textContent=l>=10?'HEIST MASTER':l>=5?'SNEAKY PRO':'ROOKIE THIEF');
+ $('.js-xptxt').textContent=(xp-a)+' / '+(b-a); $('.js-xpbar').style.width=((xp-a)/(b-a)*100)+'%';
+ if(P.food!==undefined){$('#pf').style.width=P.food+'%';$('#pu').style.width=P.fun+'%';$('#pe').style.width=P.energy+'%';
+  $('#petmood').textContent=P.sleeping?'sleeping':P.food<25?'hungry!':P.fun<25?'bored':'happy'}
+ renderNotifs()}
+$$('.js-plays').forEach(e=>e.textContent=plays);
+$('#recent').innerHTML=recent.length?recent.slice(0,3).map(r=>`<div class="rrow"><div class="gicon" style="width:44px;height:44px;border-radius:12px"></div><div style="flex:1"><b style="font-size:14px">Cheese Panic</b><div style="font-size:12px;color:var(--mut)">${new Date(r).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div></div></div>`).join(''):'<div class="empty" style="padding:18px"><p>No games yet. Your heists will show up here.</p><button class="btn" data-play>Play Cheese Panic</button></div>';
+function renderNotifs(){const n=[];
+ n.push(['#111','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4FF3A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>','<b>Today\'s heist</b> is live — a fresh map for everyone','today','Play','play']);
+ if(P.food!==undefined&&P.food<40)n.push(['#D4FF3A','<img src="../favicon.svg" alt="" style="width:30px">','<b>Pokko</b> is hungry and staring at you','now','Feed','pet']);
+ if(P.food===undefined)n.push(['#F2FFD0','<img src="../favicon.svg" alt="" style="width:30px">','<b>Pokko</b> wants a home. Adopt the cat while games are cooking','','Adopt','pet']);
+ n.push(['#FFD6EC','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>','<b>Invite friends</b> to compete in the daily ranking','','Invite','invite']);
+ n.push(['#E4DEFF','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/></svg>','<b>Pokko Match</b> and two more games are coming soon','','','']);
+ $('#notifs').innerHTML=n.map(([bg,ic,t,when,cta,act])=>`<div class="card notif"><span class="nic" style="background:${bg}">${ic}</span><div class="t">${t}${when?`<small>${when}</small>`:''}</div>${cta?`<button class="btn ${act==='play'?'':'soft'}" style="padding:9px 13px;font-size:12.5px" data-act="${act}">${cta}</button>`:''}</div>`).join('')}
+applyP();
+try{if(inTg&&tg.CloudStorage&&tg.isVersionAtLeast('6.9'))tg.CloudStorage.getItem('pokko',(e,v)=>{try{const c=v?JSON.parse(v):null;if(c&&(!P.last||c.last>=P.last)){P=c;applyP()}}catch(x){}})}catch(e){}
+// --- invite link ---
+const BOT='PokkoStore_Bot'; const ref=U?'ref_'+U.id:'';
+const link='https://t.me/'+BOT+(ref?'?start='+ref:''); $('#reflink').value=link.replace('https://','');
+function share(kind){hap();const text=kind==='game'?'I just played Cheese Panic in Pokko 🧀 Can you beat me?':'Join me in Pokko — casual games right in Telegram 😼';
+ const u='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(text);try{inTg?tg.openTelegramLink(u):window.open(u,'_blank')}catch(e){window.open(u,'_blank')}}
+$('#copy').onclick=()=>{hap();(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>toast('Link copied')).catch(()=>{$('#reflink').select();toast('Select and copy the link')})};
+// --- routing ---
+const ROOT=['store','friends','ranking','me']; let stack=['store'];
+function show(v,push=true){if(push&&stack[stack.length-1]!==v)stack.push(v);$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ const root=ROOT.includes(v); $('#tabbar').classList.toggle('hide',!root); $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===v));
+ if(inTg){try{root?tg.BackButton.hide():tg.BackButton.show()}catch(e){}} window.scrollTo(0,0); if(v==='activity')$('#ndot').style.display='none'}
+function back(){stack.pop();const v=stack[stack.length-1]||'store';show(v,false)}
+if(inTg){try{tg.BackButton.onClick(back)}catch(e){}}
+function play(){hap('medium');try{localStorage.setItem('pk_plays',plays+1);recent.unshift(Date.now());localStorage.setItem('pk_recent',JSON.stringify(recent.slice(0,10)))}catch(e){}location.href='game.html?g=cheese&v=8'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-tab],[data-back],[data-play],[data-share],[data-act]');if(!t)return;
+ if(t.dataset.go||t.tagName==='A'&&t.getAttribute('href')==='#')e.preventDefault();
+ if(t.dataset.tab){hap();stack=[t.dataset.tab];show(t.dataset.tab,false)}
+ else if(t.dataset.go){hap();show(t.dataset.go)} else if(t.hasAttribute('data-back')){hap();back()}
+ else if(t.hasAttribute('data-play'))play(); else if(t.dataset.share)share(t.dataset.share);
+ else if(t.dataset.act){const a=t.dataset.act;if(a==='play')play();else if(a==='pet')location.href='pet.html?v=8';else if(a==='invite')show('invite')}});
+// splash
 let seen=false;try{seen=sessionStorage.getItem('pk_seen')==='1';sessionStorage.setItem('pk_seen','1')}catch(e){}
-const showStore=()=>{document.getElementById('splash').classList.add('gone');document.getElementById('store').classList.add('on');setTimeout(()=>document.getElementById('splash').remove(),600)};
-const img=new Image();img.src='../games/cheese-panic/cover.jpg';
-let ready=false,min=false;const go2=()=>{if(ready&&min)showStore()};
-img.onload=img.onerror=()=>{ready=true;go2()};setTimeout(()=>{min=true;go2()},seen?500:1800);setTimeout(()=>{ready=min=true;go2()},4000);
-// play
-function play(){hap('medium');location.href='game.html?g=cheese&v=6'}
-document.getElementById('play').onclick=play;document.getElementById('cover').onclick=play;
-// adopt
-let adopted=false;try{adopted=!!localStorage.getItem('pokko')}catch(e){}
-try{if(!adopted&&tg&&tg.CloudStorage&&tg.isVersionAtLeast('6.9'))tg.CloudStorage.getItem('pokko',(e,v)=>{if(v)adopted=true})}catch(e){}
-const body=document.body;
-document.getElementById('me').onclick=()=>{hap();if(adopted){document.querySelector('#sheet h2').textContent='Missed me? 😼';document.querySelector('#sheet p').innerHTML='Wanna hang out with me for a bit?';document.getElementById('yes').textContent="Yes, let's hang out 🐟";document.getElementById('no').textContent='Not now'}body.classList.add('open')};
-const close=()=>body.classList.remove('open');document.getElementById('no').onclick=close;document.getElementById('sbg').onclick=close;
-document.getElementById('yes').onclick=()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}location.href='pet.html?v=6'};
+const cov=new Image();cov.src='../games/cheese-panic/cover.jpg';let r1=false,r2=false;let fin=false;const done=()=>{if(r1&&r2&&!fin){fin=true;const sp=$('#splash');sp.classList.add('gone');setTimeout(()=>sp.remove(),500)}};
+cov.onload=cov.onerror=()=>{r1=true;done()};setTimeout(()=>{r2=true;done()},seen?400:1600);setTimeout(()=>{r1=r2=true;done()},3500);
 </script></body></html>
